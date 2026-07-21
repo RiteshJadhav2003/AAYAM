@@ -10,10 +10,17 @@ import Dashboard from "./pages/Dashboard";
 import RoleManagement from "./pages/admin/RoleManagement";
 import BehavioralQuizGrid from "./pages/admin/BehavioralQuizGrid";
 import BehavioralQuestionsManager from "./pages/admin/BehavioralQuestionManager";
+import TechnicalAptitude from "./pages/User/TechnicalAptitude";
+import AptitudeQuizList from "./pages/User/AptitudeQuizList";
+import AptitudeQuizTake from "./pages/User/AptitudeQuizTake";
+import AptitudeQuizGrid from "./pages/admin/AptitudeQuizGrid";
+import AptitudeQuestionManager from "./pages/admin/AptitudeQuestionManager";
+import TechnicalAptitudeAdmin from "./pages/admin/TechnicalAptitudeAdmin";
 
 // Admin Tracking Views Imports
 import AdminUserTracker from "./pages/admin/AdminUserTracker";
 import AdminUserHistoryPortal from "./pages/admin/AdminUserHistoryPortal";
+
 
 // User POV Imports 
 import BehavioralQuizList from "./pages/user/BehavioralQuizList";
@@ -113,6 +120,33 @@ export default function App() {
                         }
                     />
 
+                    <Route
+                        path="/technical-aptitude"
+                        element={
+                            <ProtectedRoute>
+                                <TechnicalAptitude />
+                            </ProtectedRoute>
+                        }
+                    />
+
+                    <Route
+                        path="/aptitude/quizzes"
+                        element={
+                            <ProtectedRoute>
+                                <AptitudeQuizList />
+                            </ProtectedRoute>
+                        }
+                    />
+
+                    <Route
+                        path="/aptitude/quizzes/:quizId/take"
+                        element={
+                            <ProtectedRoute>
+                                <AptitudeQuizTake />
+                            </ProtectedRoute>
+                        }
+                    />
+
                     {/* 3. Give your history student hub its own dedicated dashboard tracking path */}
                     <Route
                         path="/behavioral/history"
@@ -122,6 +156,7 @@ export default function App() {
                             </ProtectedRoute>
                         }
                     />
+
 
                     {/* 🎯 4. Dedicated post-submission psychological critique analysis report layout */}
                     <Route
@@ -155,6 +190,33 @@ export default function App() {
                         element={
                             <AdminRoute>
                                 <BehavioralQuestionsManager />
+                            </AdminRoute>
+                        }
+                    />
+
+                    <Route
+                        path="/admin/aptitude-quizzes"
+                        element={
+                            <AdminRoute>
+                                <AptitudeQuizGrid />
+                            </AdminRoute>
+                        }
+                    />
+
+                    <Route
+                        path="/admin/aptitude-quizzes/:quizId/questions"
+                        element={
+                            <AdminRoute>
+                                <AptitudeQuestionManager />
+                            </AdminRoute>
+                        }
+                    />
+
+                    <Route
+                        path="/admin/technical-aptitude"
+                        element={
+                            <AdminRoute>
+                                <TechnicalAptitudeAdmin />
                             </AdminRoute>
                         }
                     />
