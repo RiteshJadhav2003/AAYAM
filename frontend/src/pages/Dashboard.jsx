@@ -39,12 +39,16 @@ export default function Dashboard() {
         {
             id: "technical",
             title: "Technical Aptitude",
-            desc: "Assess fundamental engineering concepts, architecture paradigms, and databases.",
+            desc: "Attempt Technical and Aptitude quizzes to evaluate your programming knowledge and analytical skills.",
             icon: Terminal,
             color: "from-blue-500 to-cyan-600",
             shadow: "shadow-blue-500/10",
-            adminLink: "#",
-            studentLink: "#"
+
+            // Admin page
+            adminLink: "/admin/technical-aptitude",
+
+            // Student page
+            studentLink: "/technical-aptitude"
         },
         {
             id: "coding",
@@ -140,7 +144,7 @@ export default function Dashboard() {
                                         to={track.studentLink}
                                         className="w-full text-center flex items-center justify-center gap-1.5 text-xs font-semibold bg-white/5 hover:bg-white/10 border border-white/10 py-3 rounded-xl transition-all"
                                     >
-                                        Launch Assessments <ArrowRight size={13} />
+                                        Start Assessment <ArrowRight size={13} />
                                     </Link>
                                 )}
                             </div>
