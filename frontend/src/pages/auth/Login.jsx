@@ -3,6 +3,7 @@ import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { Mail, Lock, Eye, EyeOff, ArrowRight, Loader2 } from "lucide-react";
 import { useAuth } from "../../context/AuthContext";
 import AuthShell from "../../components/AuthShell";
+import Captcha from "../../components/Captcha";
 
 import Field from "../../api/Field";
 
@@ -11,6 +12,7 @@ export default function Login() {
   const [showPwd, setShowPwd] = useState(false);
   const [error, setError] = useState("");
   const [submitting, setSubmitting] = useState(false);
+  const [captchaToken, setCaptchaToken] = useState(null);
   const { login } = useAuth();
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
@@ -23,9 +25,15 @@ export default function Login() {
   const handleSubmit = async (e) => {
     e.preventDefault();
     setError("");
+
+    if (!captchaToken) {
+      setError("Please complete the CAPTCHA.");
+      return;
+    }
+
     setSubmitting(true);
     try {
-      await login(form.email, form.password);
+      await login(form.email, form.password, captchaToken);
       navigate("/dashboard");
     } catch (err) {
       if (!err.response) {
@@ -99,6 +107,8 @@ export default function Login() {
             Forgot password?
           </Link>
         </div>
+
+        <Captcha onChange={setCaptchaToken} />
 
         {error && (
           <p className="text-xs text-rose-300 bg-rose-500/10 border border-rose-500/20 px-3.5 py-2.5 rounded-lg">

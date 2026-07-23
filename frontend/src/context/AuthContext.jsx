@@ -38,10 +38,10 @@ export function AuthProvider({ children }) {
   }, []);
 
   // POST /api/auth/login -> { token, user: { id, name, email, role } }
-  const login = async (email, password) => {
+  const login = async (email, password, captchaToken) => {
     setLoading(true);
     try {
-      const { data } = await api.post("/auth/login", { email, password });
+      const { data } = await api.post("/auth/login", { email, password, captchaToken });
       localStorage.setItem("aayam_token", data.token);
       localStorage.setItem("aayam_user", JSON.stringify(data.user));
       setUser(data.user);
@@ -51,10 +51,24 @@ export function AuthProvider({ children }) {
     }
   };
 
+  // POST /api/auth/send-otp -> { success, message }
+  // purpose: "Register" | "ResetPassword"
+  const sendOtp = async (email, purpose, captchaToken) => {
+    const { data } = await api.post("/auth/send-otp", { email, purpose, captchaToken });
+    return data;
+  };
+
+  // POST /api/auth/verify-otp -> { success, message }
+  const verifyOtp = async (email, otp, purpose) => {
+    const { data } = await api.post("/auth/verify-otp", { email, otp, purpose });
+    return data;
+  };
+
   // POST /api/auth/register -> { token, user }
   // NOTE: intentionally does NOT store the token or set `user` - registering
   // should land the person on the login page and require them to actually
-  // sign in, not silently start a session for them.
+  // sign in, not silently start a session for them. Requires `otp` from a
+  // prior sendOtp(email, "Register") + verifyOtp(...) pair.
   const register = async (payload) => {
     setLoading(true);
     try {
@@ -65,17 +79,17 @@ export function AuthProvider({ children }) {
     }
   };
 
-  // POST /api/auth/forgot-password -> { message, devResetLink? }
-  const forgotPassword = async (email) => {
-    const { data } = await api.post("/auth/forgot-password", { email });
+  // POST /api/auth/forgot-password -> { message }
+  const forgotPassword = async (email, captchaToken) => {
+    const { data } = await api.post("/auth/forgot-password", { email, captchaToken });
     return data;
   };
 
   // POST /api/auth/reset-password -> { message }
-  const resetPassword = async ({ email, token, newPassword }) => {
+  const resetPassword = async ({ email, otp, newPassword }) => {
     const { data } = await api.post("/auth/reset-password", {
       email,
-      token,
+      otp,
       newPassword,
     });
     return data;
@@ -94,6 +108,8 @@ export function AuthProvider({ children }) {
         loading,
         login,
         register,
+        sendOtp,
+        verifyOtp,
         forgotPassword,
         resetPassword,
         logout,

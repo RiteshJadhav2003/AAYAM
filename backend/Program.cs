@@ -47,6 +47,24 @@ builder.Services.AddScoped<IAuthService, AuthService>();
 builder.Services.AddScoped<ITokenService, TokenService>();
 builder.Services.AddScoped<IRoleService, RoleService>();
 
+// ---------- OTP / CAPTCHA / real email verification ----------
+// Real-world mailbox verification (AbstractAPI by default - see
+// EmailVerification:* in appsettings.json). Uses a named HttpClient so
+// timeouts/retries can be tuned independently of the reCAPTCHA client.
+builder.Services.AddHttpClient<IEmailVerificationService, AbstractApiEmailVerificationService>(client =>
+{
+    client.Timeout = TimeSpan.FromSeconds(10);
+});
+
+// Google reCAPTCHA server-side verification.
+builder.Services.AddHttpClient<ICaptchaService, GoogleRecaptchaService>(client =>
+{
+    client.Timeout = TimeSpan.FromSeconds(10);
+});
+
+builder.Services.AddScoped<IEmailSenderService, SmtpEmailSenderService>();
+builder.Services.AddScoped<IOtpService, OtpService>();
+
 // ---------- JWT Authentication ----------
 var jwtKeyBase64 = builder.Configuration["Jwt:Key"]!;
 var jwtKeyBytes = Convert.FromBase64String(jwtKeyBase64); // Base64 decode -> raw signing key bytes
@@ -87,7 +105,14 @@ builder.Services.AddCors(options =>
     });
 });
 
-builder.Services.AddControllers();
+builder.Services.AddControllers()
+    .AddJsonOptions(options =>
+    {
+        // Lets the frontend send/receive OTP "Purpose" as "Register" /
+        // "ResetPassword" strings instead of raw 0/1 integers.
+        options.JsonSerializerOptions.Converters.Add(
+            new System.Text.Json.Serialization.JsonStringEnumConverter());
+    });
 
 // ---------- Swagger with a JWT "Authorize" button for manual testing ----------
 builder.Services.AddEndpointsApiExplorer();

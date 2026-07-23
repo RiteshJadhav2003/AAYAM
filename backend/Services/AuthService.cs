@@ -1,7 +1,6 @@
 using AayamApi.DTOs;
 using AayamApi.Models;
 using Microsoft.AspNetCore.Identity;
-using Microsoft.AspNetCore.WebUtilities;
 
 namespace AayamApi.Services;
 
@@ -17,14 +16,18 @@ public interface IAuthService
     Task<AuthResponseDto> LoginAsync(LoginDto dto);
     Task<ForgotPasswordResponseDto> ForgotPasswordAsync(ForgotPasswordDto dto);
     Task ResetPasswordAsync(ResetPasswordDto dto);
+    Task<OtpResponseDto> SendOtpAsync(SendOtpDto dto);
+    Task<OtpResponseDto> VerifyOtpAsync(VerifyOtpDto dto);
 }
 
 public class AuthService : IAuthService
 {
     private readonly UserManager<ApplicationUser> _userManager;
     private readonly ITokenService _tokenService;
-    private readonly IConfiguration _config;
-    private readonly IWebHostEnvironment _env;
+    private readonly IOtpService _otpService;
+    private readonly IEmailVerificationService _emailVerificationService;
+    private readonly ICaptchaService _captchaService;
+    private readonly ILogger<AuthService> _logger;
 
     // Self-registration can ONLY ever create a "Student" account. Admin
     // accounts must be granted by an existing Admin via
@@ -35,14 +38,79 @@ public class AuthService : IAuthService
     public AuthService(
         UserManager<ApplicationUser> userManager,
         ITokenService tokenService,
-        IConfiguration config,
-        IWebHostEnvironment env)
+        IOtpService otpService,
+        IEmailVerificationService emailVerificationService,
+        ICaptchaService captchaService,
+        ILogger<AuthService> logger)
     {
         _userManager = userManager;
         _tokenService = tokenService;
-        _config = config;
-        _env = env;
+        _otpService = otpService;
+        _emailVerificationService = emailVerificationService;
+        _captchaService = captchaService;
+        _logger = logger;
     }
+
+    // ---------------- OTP ----------------
+
+    public async Task<OtpResponseDto> SendOtpAsync(SendOtpDto dto)
+    {
+        if (!await _captchaService.VerifyAsync(dto.CaptchaToken))
+            throw new AuthException("CAPTCHA verification failed. Please try again.", 400);
+
+        var email = dto.Email.Trim().ToLowerInvariant();
+        var purpose = MapPurpose(dto.Purpose);
+        var existingUser = await _userManager.FindByEmailAsync(email);
+
+        if (purpose == OtpPurpose.Register)
+        {
+            if (existingUser is not null)
+                throw new AuthException("That email is already registered.", 409);
+
+            await VerifyRealEmailOrThrow(email);
+            await _otpService.GenerateAndSendAsync(email, purpose);
+            return new OtpResponseDto { Success = true, Message = "A verification code has been sent to your email." };
+        }
+
+        // ResetPassword: never reveal whether the account exists. Only
+        // actually generate/send an OTP when it does *and* the mailbox is
+        // real - but always return the same generic message either way.
+        const string genericMessage = "If an account exists for that email, a verification code has been sent.";
+        if (existingUser is not null)
+        {
+            try
+            {
+                var verification = await _emailVerificationService.VerifyAsync(email);
+                if (verification.IsDeliverable)
+                    await _otpService.GenerateAndSendAsync(email, purpose);
+                else
+                    _logger.LogWarning("Skipped sending reset OTP to {Email}: {Reason}", email, verification.Reason);
+            }
+            catch (EmailVerificationUnavailableException ex)
+            {
+                _logger.LogError(ex, "Email verification provider unavailable during forgot-password.");
+                // Fail closed on sending (don't email an unverified address)
+                // but still return the generic response so we don't leak
+                // account existence or provider health to the caller.
+            }
+        }
+
+        return new OtpResponseDto { Success = true, Message = genericMessage };
+    }
+
+    public async Task<OtpResponseDto> VerifyOtpAsync(VerifyOtpDto dto)
+    {
+        var email = dto.Email.Trim().ToLowerInvariant();
+        var purpose = MapPurpose(dto.Purpose);
+
+        var ok = await _otpService.CheckAsync(email, dto.Otp, purpose);
+        if (!ok)
+            throw new AuthException("This code is invalid or has expired. Please request a new one.", 400);
+
+        return new OtpResponseDto { Success = true, Message = "Email verified." };
+    }
+
+    // ---------------- Register / Login ----------------
 
     public async Task<AuthResponseDto> RegisterAsync(RegisterDto dto)
     {
@@ -52,6 +120,14 @@ public class AuthService : IAuthService
         if (existing is not null)
             throw new AuthException("That email is already registered.", 409);
 
+        // Authoritative check: a matching, unexpired, unused OTP must exist
+        // for this email under Purpose=Register. This is what actually
+        // stops registration with an email nobody ever proved they own -
+        // POST /api/auth/send-otp must have been called and succeeded first.
+        var otpOk = await _otpService.ConsumeAsync(email, dto.Otp, OtpPurpose.Register);
+        if (!otpOk)
+            throw new AuthException("The verification code is invalid or has expired. Please request a new one.", 400);
+
         var user = new ApplicationUser
         {
             UserName = email,
@@ -59,6 +135,7 @@ public class AuthService : IAuthService
             PhoneNumber = dto.Phone,
             Name = dto.Name.Trim(),
             CreatedAt = DateTime.UtcNow,
+            EmailConfirmed = true, // proven via OTP above
         };
 
         // Identity handles the salting/hashing internally (PBKDF2) and
@@ -77,6 +154,9 @@ public class AuthService : IAuthService
 
     public async Task<AuthResponseDto> LoginAsync(LoginDto dto)
     {
+        if (!await _captchaService.VerifyAsync(dto.CaptchaToken))
+            throw new AuthException("CAPTCHA verification failed. Please try again.", 400);
+
         var email = dto.Email.Trim().ToLowerInvariant();
         var user = await _userManager.FindByEmailAsync(email);
 
@@ -89,34 +169,18 @@ public class AuthService : IAuthService
         return await BuildResponse(user);
     }
 
+    // ---------------- Forgot / Reset password ----------------
+
     public async Task<ForgotPasswordResponseDto> ForgotPasswordAsync(ForgotPasswordDto dto)
     {
-        const string genericMessage =
-            "If an account exists for that email, a password reset link has been sent.";
+        var otpResult = await SendOtpAsync(new SendOtpDto
+        {
+            Email = dto.Email,
+            CaptchaToken = dto.CaptchaToken,
+            Purpose = OtpPurposeDto.ResetPassword,
+        });
 
-        var email = dto.Email.Trim().ToLowerInvariant();
-        var user = await _userManager.FindByEmailAsync(email);
-
-        // Never reveal whether the email exists - always return the same
-        // generic message either way.
-        if (user is null)
-            return new ForgotPasswordResponseDto { Message = genericMessage };
-
-        var rawToken = await _userManager.GeneratePasswordResetTokenAsync(user);
-        var encodedToken = WebEncoders.Base64UrlEncode(System.Text.Encoding.UTF8.GetBytes(rawToken));
-
-        var frontendBaseUrl = _config["Frontend:BaseUrl"] ?? "http://localhost:5173";
-        var resetLink =
-            $"{frontendBaseUrl}/reset-password?email={Uri.EscapeDataString(user.Email!)}&token={encodedToken}";
-
-        // TODO: wire up a real email provider (SMTP/SendGrid/etc.) and send
-        // `resetLink` to the user instead of returning it. Until then, only
-        // expose it in non-Production so the flow is testable locally.
-        var response = new ForgotPasswordResponseDto { Message = genericMessage };
-        if (!_env.IsProduction())
-            response.DevResetLink = resetLink;
-
-        return response;
+        return new ForgotPasswordResponseDto { Message = otpResult.Message };
     }
 
     public async Task ResetPasswordAsync(ResetPasswordDto dto)
@@ -124,30 +188,48 @@ public class AuthService : IAuthService
         var email = dto.Email.Trim().ToLowerInvariant();
         var user = await _userManager.FindByEmailAsync(email);
         if (user is null)
-            throw new AuthException("This reset link is invalid or has expired.", 400);
+            throw new AuthException("This reset code is invalid or has expired.", 400);
 
-        string rawToken;
-        try
-        {
-            rawToken = System.Text.Encoding.UTF8.GetString(WebEncoders.Base64UrlDecode(dto.Token));
-        }
-        catch
-        {
-            throw new AuthException("This reset link is invalid or has expired.", 400);
-        }
+        var otpOk = await _otpService.ConsumeAsync(email, dto.Otp, OtpPurpose.ResetPassword);
+        if (!otpOk)
+            throw new AuthException("This code is invalid or has expired. Please request a new one.", 400);
 
-        var result = await _userManager.ResetPasswordAsync(user, rawToken, dto.NewPassword);
+        // We've already proven mailbox ownership via the OTP above, so we
+        // can mint and immediately redeem an Identity password-reset token
+        // server-side rather than exposing one over the wire.
+        var identityToken = await _userManager.GeneratePasswordResetTokenAsync(user);
+        var result = await _userManager.ResetPasswordAsync(user, identityToken, dto.NewPassword);
         if (!result.Succeeded)
         {
-            // Identity returns "InvalidToken" for expired/used/tampered tokens
-            // as well - keep the message generic rather than leaking details.
-            var isInvalidToken = result.Errors.Any(e => e.Code == "InvalidToken");
-            var message = isInvalidToken
-                ? "This reset link is invalid or has expired. Please request a new one."
-                : string.Join(" ", result.Errors.Select(e => e.Description));
+            var message = string.Join(" ", result.Errors.Select(e => e.Description));
             throw new AuthException(message, 400);
         }
     }
+
+    // ---------------- Helpers ----------------
+
+    private async Task VerifyRealEmailOrThrow(string email)
+    {
+        try
+        {
+            var result = await _emailVerificationService.VerifyAsync(email);
+            if (!result.IsDeliverable)
+                throw new AuthException("This email address does not exist.", 400);
+        }
+        catch (EmailVerificationUnavailableException ex)
+        {
+            _logger.LogError(ex, "Email verification provider unavailable.");
+            throw new AuthException(
+                "We couldn't verify your email address right now. Please try again in a moment.", 503);
+        }
+    }
+
+    private static OtpPurpose MapPurpose(OtpPurposeDto dto) => dto switch
+    {
+        OtpPurposeDto.Register => OtpPurpose.Register,
+        OtpPurposeDto.ResetPassword => OtpPurpose.ResetPassword,
+        _ => throw new AuthException("Unknown OTP purpose.", 400),
+    };
 
     private async Task<AuthResponseDto> BuildResponse(ApplicationUser user)
     {

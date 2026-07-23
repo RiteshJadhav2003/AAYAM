@@ -26,6 +26,9 @@ public class AppDbContext : IdentityDbContext<ApplicationUser, ApplicationRole, 
     public DbSet<BehavioralQuestion> BehavioralQuestions => Set<BehavioralQuestion>();
     public DbSet<BehavioralQuizResponse> BehavioralQuizResponses => Set<BehavioralQuizResponse>();
 
+    // --- OTP (email verification / password reset) ---
+    public DbSet<OtpVerification> OtpVerifications => Set<OtpVerification>();
+
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         // IMPORTANT: must be called first - configures all the Identity tables.
@@ -55,6 +58,15 @@ public class AppDbContext : IdentityDbContext<ApplicationUser, ApplicationRole, 
                   .WithMany()
                   .HasForeignKey(r => r.UserId)
                   .OnDelete(DeleteBehavior.Cascade);
+        });
+
+        // --- OTP verification ---
+        modelBuilder.Entity<OtpVerification>(entity =>
+        {
+            // Fast lookup of "the latest OTP for this email + purpose"
+            // without a full table scan.
+            entity.HasIndex(o => new { o.Email, o.Purpose });
+            entity.Property(o => o.Purpose).HasConversion<string>().HasMaxLength(20);
         });
     }
 }
