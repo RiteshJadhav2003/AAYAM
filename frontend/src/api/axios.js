@@ -1,33 +1,28 @@
 import axios from "axios";
 
-// Point this at your .NET backend, e.g. https://localhost:5001/api
-const BASE_URL = import.meta.env.VITE_API_URL || "https://localhost:7050/api";
-
-const api = axios.create({
-  baseURL: BASE_URL,
-  headers: { "Content-Type": "application/json" },
+// Aptitude and Technical live on the Spring Boot service (see
+// backend/spring-boot-services). Auth, Roles, and Behavioral live on a
+// completely different service - the .NET AayamApi - use ./dotnetAxios.js
+// for those instead. (This one used to be imported by all five API modules,
+// which meant Auth/Roles/Behavioral were silently calling the wrong backend
+// entirely - Spring Boot has no such routes, so those calls always failed.)
+const instance = axios.create({
+    baseURL: "http://localhost:8080/api", // Maps directly to Spring Boot
+    headers: {
+        "Content-Type": "application/json",
+    },
 });
 
-// Attach JWT to every outgoing request
-api.interceptors.request.use((config) => {
-  const token = localStorage.getItem("aayam_token");
-  if (token) config.headers.Authorization = `Bearer ${token}`;
-  return config;
-});
-
-// Auto-logout on 401 (expired / invalid token)
-api.interceptors.response.use(
-  (res) => res,
-  (err) => {
-    if (err.response?.status === 401) {
-      localStorage.removeItem("aayam_token");
-      localStorage.removeItem("aayam_user");
-      if (window.location.pathname !== "/login") {
-        window.location.href = "/login";
-      }
+// Attach Bearer JWT Token automatically if stored
+// (AuthContext.jsx stores it under "aayam_token", not "token" - this was
+// reading the wrong key, so the token was silently never sent on any
+// request even after a successful login.)
+instance.interceptors.request.use((config) => {
+    const token = localStorage.getItem("aayam_token");
+    if (token) {
+        config.headers.Authorization = `Bearer ${token}`;
     }
-    return Promise.reject(err);
-  }
-);
+    return config;
+});
 
-export default api;
+export default instance;
