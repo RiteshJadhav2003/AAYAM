@@ -197,8 +197,7 @@ export default function AptitudeQuizTake() {
                         <div className="space-y-2.5">
                             {currentQuestion.options && currentQuestion.options.length > 0 ? (
                                 currentQuestion.options.map((opt, oIdx) => {
-                                    const isTextNumeric = typeof opt === "object" && opt !== null && !isNaN(opt.text) && opt.text.trim() !== "";
-                                    const optionText = isTextNumeric ? opt.trait : (typeof opt === "object" ? opt.text : opt);
+                                    const optionText = typeof opt === "object" && opt !== null ? opt.text : opt;
                                     const isSelected = answers[currentQuestion.id] === optionText;
 
                                     return (

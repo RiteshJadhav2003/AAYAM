@@ -1,89 +1,101 @@
-import { useNavigate, Link } from "react-router-dom";
-import { ArrowLeft, Terminal, Calculator, ArrowRight } from "lucide-react";
+﻿import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
+import { technicalApi } from "../../api/technical";
+import { Terminal, ArrowLeft, Loader2, ArrowRight, PlayCircle, FileText } from "lucide-react";
 
 export default function TechnicalAptitude() {
-    const navigate = useNavigate();
+    const [quizzes, setQuizzes] = useState([]);
+    const [loading, setLoading] = useState(true);
+    const [error, setError] = useState("");
+
+    useEffect(() => {
+        const fetchQuizzes = async () => {
+            try {
+                setLoading(true);
+                const res = await technicalApi.getAllQuizzes();
+                const activeQuizzes = res.data.filter(q => q.isActive);
+                setQuizzes(activeQuizzes);
+            } catch (err) {
+                setError("Failed to load technical assessments.");
+            } finally {
+                setLoading(false);
+            }
+        };
+        fetchQuizzes();
+    }, []);
+
+    if (loading) {
+        return (
+            <div className="min-h-screen bg-[#09070F] text-white flex items-center justify-center">
+                <Loader2 className="animate-spin text-cyan-500" size={32} />
+            </div>
+        );
+    }
 
     return (
         <div className="min-h-screen bg-[#09070F] text-white p-8 max-w-5xl mx-auto">
+            {/* Navigation Header */}
+            <div className="border-b border-white/5 pb-6 mb-8 flex flex-col md:flex-row md:items-end md:justify-between gap-4">
+                <div>
+                    <Link to="/dashboard" className="flex items-center gap-1.5 text-xs text-cyan-400 hover:underline mb-2">
+                        <ArrowLeft size={12} /> Back to Dashboard
+                    </Link>
+                    <h2 className="font-display text-2xl font-bold tracking-tight flex items-center gap-2">
+                        <Terminal className="text-cyan-400" size={24} /> Technical Assessment Hub
+                    </h2>
+                    <p className="text-xs text-white/40 mt-1">
+                        Select an open matrix sequence below to evaluate technical proficiency and problem-solving skills.
+                    </p>
+                </div>
 
-            {/* Header */}
-            <div className="border-b border-white/5 pb-6 mb-8">
+                {/* 🔗 ADDED: Quick gateway link to view past evaluations & intelligence reports */}
                 <Link
-                    to="/dashboard"
-                    className="flex items-center gap-2 text-xs text-violet-400 hover:underline mb-3"
+                    to="/technical-aptitude/history"
+                    className="flex items-center gap-2 text-xs font-medium bg-white/[0.02] hover:bg-white/[0.05] border border-white/5 hover:border-white/10 px-4 py-2.5 rounded-xl transition-all text-white/80 self-start md:self-auto"
                 >
-                    <ArrowLeft size={12} />
-                    Back to Dashboard
+                    <FileText size={14} className="text-indigo-400" />
+                    View Technical History
                 </Link>
-
-                <h2 className="text-3xl font-bold flex items-center gap-3">
-                    <Terminal className="text-cyan-400" size={28} />
-                    Technical Aptitude
-                </h2>
-
-                <p className="text-white/40 text-sm mt-2">
-                    Choose the assessment you want to attempt.
-                </p>
             </div>
 
-            {/* Cards */}
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-
-                {/* Technical Quiz */}
-                <div className="border border-white/5 rounded-2xl bg-white/[0.02] p-6 hover:border-cyan-500/40 transition-all">
-
-                    <div className="w-14 h-14 rounded-xl bg-gradient-to-br from-cyan-500 to-blue-600 flex items-center justify-center">
-                        <Terminal size={28} />
-                    </div>
-
-                    <h3 className="text-xl font-semibold mt-5">
-                        Technical Quiz
-                    </h3>
-
-                    <p className="text-white/40 text-sm mt-2">
-                        Test your programming, database, operating system,
-                        networking and software engineering concepts.
-                    </p>
-
-                    <button
-                        onClick={() => navigate("/technical/quizzes")}
-                        className="mt-6 w-full flex items-center justify-center gap-2 bg-cyan-600 hover:bg-cyan-500 rounded-xl py-3 text-sm font-semibold transition-all"
-                    >
-                        Start Technical Quiz
-                        <ArrowRight size={16} />
-                    </button>
-
+            {error && (
+                <div className="p-4 bg-rose-500/10 border border-rose-500/20 rounded-xl text-rose-300 text-xs mb-6">
+                    {error}
                 </div>
+            )}
 
-                {/* Aptitude Quiz */}
-                <div className="border border-white/5 rounded-2xl bg-white/[0.02] p-6 hover:border-violet-500/40 transition-all">
-
-                    <div className="w-14 h-14 rounded-xl bg-gradient-to-br from-violet-500 to-indigo-600 flex items-center justify-center">
-                        <Calculator size={28} />
-                    </div>
-
-                    <h3 className="text-xl font-semibold mt-5">
-                        Aptitude Quiz
-                    </h3>
-
-                    <p className="text-white/40 text-sm mt-2">
-                        Evaluate your quantitative aptitude, logical reasoning,
-                        analytical ability and problem-solving skills.
-                    </p>
-
-                    <button
-                        onClick={() => navigate("/aptitude/quizzes")}
-                        className="mt-6 w-full flex items-center justify-center gap-2 bg-violet-600 hover:bg-violet-500 rounded-xl py-3 text-sm font-semibold transition-all"
-                    >
-                        Start Aptitude Quiz
-                        <ArrowRight size={16} />
-                    </button>
-
+            {/* Grid display layout */}
+            {quizzes.length === 0 ? (
+                <div className="text-center py-20 border border-dashed border-white/5 rounded-2xl bg-white/[0.01]">
+                    <p className="text-white/40 text-sm">No technical assessments are currently open.</p>
                 </div>
+            ) : (
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    {quizzes.map((quiz) => (
+                        <div key={quiz.id} className="border border-white/5 rounded-xl p-5 bg-white/[0.01] flex flex-col justify-between hover:border-white/10 transition-all">
+                            <div>
+                                <h3 className="text-sm font-semibold text-white/90">{quiz.title}</h3>
+                                <p className="text-xs text-white/40 mt-1 line-clamp-2 leading-relaxed">
+                                    {quiz.description || "No description available for this assessment."}
+                                </p>
+                                <div className="mt-3 text-[10px] text-white/30 font-mono">
+                                    Duration: {quiz.durationInMinutes || 15} mins max
+                                </div>
+                            </div>
 
-            </div>
-
+                            <div className="mt-5 pt-4 border-t border-white/5 flex justify-end">
+                                <Link
+                                    to={`/technical-quizzes/${quiz.id}/take`}
+                                    className="flex items-center gap-1.5 text-xs font-semibold bg-white/5 hover:bg-cyan-600 border border-white/10 hover:border-cyan-500 px-4 py-2 rounded-xl transition-all group"
+                                >
+                                    <PlayCircle size={14} className="group-hover:text-white text-cyan-400" />
+                                    Start Assessment <ArrowRight size={12} />
+                                </Link>
+                            </div>
+                        </div>
+                    ))}
+                </div>
+            )}
         </div>
     );
 }

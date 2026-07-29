@@ -1,33 +1,47 @@
 ﻿import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
-import { AuthProvider, useAuth } from "./context/AuthContext"; // Exposing useAuth for our inline public gate check
+import { AuthProvider, useAuth } from "./context/AuthContext"; 
 import ProtectedRoute from "./components/ProtectedRoute";
 import AdminRoute from "./components/AdminRoute";
+
+// Auth Pages
 import Login from "./pages/auth/Login";
 import Register from "./pages/auth/Register";
 import ForgotPassword from "./pages/auth/ForgotPassword";
 import ResetPassword from "./pages/auth/ResetPassword";
+
+// Dashboard
 import Dashboard from "./pages/Dashboard";
+
+// Admin Views
 import RoleManagement from "./pages/admin/RoleManagement";
 import BehavioralQuizGrid from "./pages/admin/BehavioralQuizGrid";
 import BehavioralQuestionsManager from "./pages/admin/BehavioralQuestionManager";
-import TechnicalAptitude from "./pages/User/TechnicalAptitude";
-import AptitudeQuizList from "./pages/User/AptitudeQuizList";
-import AptitudeQuizTake from "./pages/User/AptitudeQuizTake";
 import AptitudeQuizGrid from "./pages/admin/AptitudeQuizGrid";
 import AptitudeQuestionManager from "./pages/admin/AptitudeQuestionManager";
 import TechnicalAptitudeAdmin from "./pages/admin/TechnicalAptitudeAdmin";
-
-// Admin Tracking Views Imports
+import TechnicalQuizGrid from "./pages/admin/TechnicalQuizGrid";
+import TechnicalQuestionsManager from "./pages/admin/TechnicalQuestionsManager";
 import AdminUserTracker from "./pages/admin/AdminUserTracker";
 import AdminUserHistoryPortal from "./pages/admin/AdminUserHistoryPortal";
+import AptitudeUserTracker from "./pages/admin/AptitudeUserTracker";
+import AptitudeUserHistoryPortal from "./pages/admin/AptitudeUserHistoryPortal";
+import TechnicalUserTracker from "./pages/admin/TechnicalUserTracker";
+import TechnicalUserHistoryPortal from "./pages/admin/TechnicalUserHistoryPortal";
 
+// User Views (Check if your folder is named 'User' or 'user' in VS Code)
+import TechnicalAptitude from "./pages/User/TechnicalAptitude";
+import TechnicalQuizTake from "./pages/User/TechnicalQuizTake";
+import TechnicalStudentHub from "./pages/User/TechnicalStudentHub";
+import TechnicalReportView from "./pages/User/TechnicalReportView";
+import AptitudeQuizList from "./pages/User/AptitudeQuizList";
+import AptitudeQuizTake from "./pages/User/AptitudeQuizTake";
+import AptitudeStudentHub from "./pages/User/AptitudeStudentHub";
+import AptitudeReportView from "./pages/User/AptitudeReportView";
+import BehavioralQuizList from "./pages/User/BehavioralQuizList";
+import BehavioralStudentHub from "./pages/User/BehavioralStudentHub";
+import QuizTake from "./pages/User/QuizTake";
+import BehavioralReportView from "./pages/User/BehavioralReportView";
 
-// User POV Imports 
-import BehavioralQuizList from "./pages/user/BehavioralQuizList";
-import BehavioralStudentHub from "./pages/user/BehavioralStudentHub";
-import QuizTake from "./pages/user/QuizTake";
-// 🚀 Dedicated Behavioral Intelligence Report View Import
-import BehavioralReportView from "./pages/user/BehavioralReportView";
 import { Loader2 } from "lucide-react";
 
 // 🔐 Dedicated Public Gate Guard: Prevents active sessions from clicking "Back" into auth pages
@@ -42,7 +56,6 @@ function PublicRoute({ children }) {
         );
     }
 
-    // If session is already validated, instantly block page tracking and force dashboard bounce
     if (user) {
         return <Navigate to="/dashboard" replace />;
     }
@@ -55,7 +68,7 @@ export default function App() {
         <BrowserRouter>
             <AuthProvider>
                 <Routes>
-                    {/* Public Auth Gateways Wrapped with Protection Filters */}
+                    {/* Public Auth Gateways */}
                     <Route path="/" element={<Navigate to="/login" replace />} />
                     <Route
                         path="/login"
@@ -90,7 +103,7 @@ export default function App() {
                         }
                     />
 
-                    {/* Protected Main Candidate Hub Contexts */}
+                    {/* Protected Candidate/User Routes */}
                     <Route
                         path="/dashboard"
                         element={
@@ -100,7 +113,7 @@ export default function App() {
                         }
                     />
 
-                    {/* 1. This page handles listing open, active quizzes for students to click and attempt */}
+                    {/* Behavioral Module (User) */}
                     <Route
                         path="/behavioral/quizzes"
                         element={
@@ -109,8 +122,6 @@ export default function App() {
                             </ProtectedRoute>
                         }
                     />
-
-                    {/* 2. The secure active execution testing panel layout environment */}
                     <Route
                         path="/behavioral/quizzes/:quizId/take"
                         element={
@@ -119,35 +130,6 @@ export default function App() {
                             </ProtectedRoute>
                         }
                     />
-
-                    <Route
-                        path="/technical-aptitude"
-                        element={
-                            <ProtectedRoute>
-                                <TechnicalAptitude />
-                            </ProtectedRoute>
-                        }
-                    />
-
-                    <Route
-                        path="/aptitude/quizzes"
-                        element={
-                            <ProtectedRoute>
-                                <AptitudeQuizList />
-                            </ProtectedRoute>
-                        }
-                    />
-
-                    <Route
-                        path="/aptitude/quizzes/:quizId/take"
-                        element={
-                            <ProtectedRoute>
-                                <AptitudeQuizTake />
-                            </ProtectedRoute>
-                        }
-                    />
-
-                    {/* 3. Give your history student hub its own dedicated dashboard tracking path */}
                     <Route
                         path="/behavioral/history"
                         element={
@@ -156,9 +138,6 @@ export default function App() {
                             </ProtectedRoute>
                         }
                     />
-
-
-                    {/* 🎯 4. Dedicated post-submission psychological critique analysis report layout */}
                     <Route
                         path="/behavioral/report/:responseId"
                         element={
@@ -168,7 +147,75 @@ export default function App() {
                         }
                     />
 
-                    {/* Secure Admin Operations (Role Verified Contexts) */}
+                    {/* Aptitude Module (User) */}
+                    <Route
+                        path="/aptitude/quizzes"
+                        element={
+                            <ProtectedRoute>
+                                <AptitudeQuizList />
+                            </ProtectedRoute>
+                        }
+                    />
+                    <Route
+                        path="/aptitude/quizzes/:quizId/take"
+                        element={
+                            <ProtectedRoute>
+                                <AptitudeQuizTake />
+                            </ProtectedRoute>
+                        }
+                    />
+                    <Route
+                        path="/aptitude/history"
+                        element={
+                            <ProtectedRoute>
+                                <AptitudeStudentHub />
+                            </ProtectedRoute>
+                        }
+                    />
+                    <Route
+                        path="/aptitude/report/:responseId"
+                        element={
+                            <ProtectedRoute>
+                                <AptitudeReportView />
+                            </ProtectedRoute>
+                        }
+                    />
+
+                    {/* Technical Module (User) */}
+                    <Route
+                        path="/technical-aptitude"
+                        element={
+                            <ProtectedRoute>
+                                <TechnicalAptitude />
+                            </ProtectedRoute>
+                        }
+                    />
+                    <Route
+                        path="/technical-quizzes/:quizId/take"
+                        element={
+                            <ProtectedRoute>
+                                <TechnicalQuizTake />
+                            </ProtectedRoute>
+                        }
+                    />
+                    <Route
+                        path="/technical-aptitude/history"
+                        element={
+                            <ProtectedRoute>
+                                <TechnicalStudentHub />
+                            </ProtectedRoute>
+                        }
+                    />
+                    <Route
+                        path="/technical-aptitude/report/:responseId"
+                        element={
+                            <ProtectedRoute>
+                                <TechnicalReportView />
+                            </ProtectedRoute>
+                        }
+                    />
+
+                    {/* Admin Routes */}
                     <Route
                         path="/admin/roles"
                         element={
@@ -177,6 +224,8 @@ export default function App() {
                             </AdminRoute>
                         }
                     />
+
+                    {/* Admin Behavioral Routes */}
                     <Route
                         path="/admin/behavioral-quizzes"
                         element={
@@ -194,6 +243,7 @@ export default function App() {
                         }
                     />
 
+                    {/* Admin Aptitude Routes */}
                     <Route
                         path="/admin/aptitude-quizzes"
                         element={
@@ -202,7 +252,6 @@ export default function App() {
                             </AdminRoute>
                         }
                     />
-
                     <Route
                         path="/admin/aptitude-quizzes/:quizId/questions"
                         element={
@@ -211,7 +260,24 @@ export default function App() {
                             </AdminRoute>
                         }
                     />
+                    <Route
+                        path="/admin/aptitude/tracking"
+                        element={
+                            <AdminRoute>
+                                <AptitudeUserTracker />
+                            </AdminRoute>
+                        }
+                    />
+                    <Route
+                        path="/admin/aptitude/tracking/:userId"
+                        element={
+                            <AdminRoute>
+                                <AptitudeUserHistoryPortal />
+                            </AdminRoute>
+                        }
+                    />
 
+                    {/* Admin Technical Routes */}
                     <Route
                         path="/admin/technical-aptitude"
                         element={
@@ -220,8 +286,40 @@ export default function App() {
                             </AdminRoute>
                         }
                     />
+                    <Route
+                        path="/admin/technical-quizzes"
+                        element={
+                            <AdminRoute>
+                                <TechnicalQuizGrid />
+                            </AdminRoute>
+                        }
+                    />
+                    <Route
+                        path="/admin/technical-quizzes/:quizId/questions"
+                        element={
+                            <AdminRoute>
+                                <TechnicalQuestionsManager />
+                            </AdminRoute>
+                        }
+                    />
+                    <Route
+                        path="/admin/technical/tracking"
+                        element={
+                            <AdminRoute>
+                                <TechnicalUserTracker />
+                            </AdminRoute>
+                        }
+                    />
+                    <Route
+                        path="/admin/technical/tracking/:userId"
+                        element={
+                            <AdminRoute>
+                                <TechnicalUserHistoryPortal />
+                            </AdminRoute>
+                        }
+                    />
 
-                    {/* 🚀 Administrative Metrics & Candidate Performance Tracking Portals */}
+                    {/* Admin Tracking & Analytics */}
                     <Route
                         path="/admin/behavioral/tracking"
                         element={

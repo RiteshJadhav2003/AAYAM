@@ -1,4 +1,4 @@
-import axios from "./axios";
+import axios from "./dotnetAxios";
 
 export const behavioralApi = {
     // Quiz Endpoints (Changed to plural "behavioral-quizzes" to match your C# Route attribute)

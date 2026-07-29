@@ -32,10 +32,14 @@ export default function AptitudeQuestionsManager() {
         try {
             setLoading(true);
             setApiError("");
-            const res = await aptitudeApi.getQuizById(parsedQuizId);
-            setQuiz(res.data);
+            const [quizRes, questionsRes] = await Promise.all([
+                aptitudeApi.getQuizById(parsedQuizId),
+                aptitudeApi.getQuestionsByQuizId(parsedQuizId),
+            ]);
+            setQuiz(quizRes.data);
 
-            const localizedQuestions = (res.data.questions || []).map(q => {
+            const rawQuestions = questionsRes.data || [];
+            const localizedQuestions = rawQuestions.map(q => {
                 if (typeof q.options === "string") {
                     try {
                         return { ...q, options: JSON.parse(q.options) };
@@ -152,8 +156,18 @@ export default function AptitudeQuestionsManager() {
                     </Link>
                     <h2 className="font-display text-2xl font-bold tracking-tight">{quiz?.title || "Loading Module..."}</h2>
                     <p className="text-xs text-white/40 mt-1 max-w-xl">{quiz?.description}</p>
+                    {quiz && (
+                        <p className="text-[11px] text-white/30 mt-1.5 font-mono">
+                            {questions.length} / {quiz.totalQuestionsAllowed} questions used
+                        </p>
+                    )}
                 </div>
-                <button onClick={handleOpenCreate} className="flex items-center gap-2 text-xs font-semibold bg-gradient-to-r from-violet-500 to-violet-700 hover:from-violet-400 hover:to-violet-600 px-4 py-2.5 rounded-xl transition-all shadow-glow">
+                <button
+                    onClick={handleOpenCreate}
+                    disabled={quiz && questions.length >= quiz.totalQuestionsAllowed}
+                    title={quiz && questions.length >= quiz.totalQuestionsAllowed ? "Question limit reached for this quiz" : undefined}
+                    className="flex items-center gap-2 text-xs font-semibold bg-gradient-to-r from-violet-500 to-violet-700 hover:from-violet-400 hover:to-violet-600 disabled:from-white/10 disabled:to-white/10 disabled:text-white/30 disabled:cursor-not-allowed px-4 py-2.5 rounded-xl transition-all shadow-glow"
+                >
                     <Plus size={14} /> Add Psychometric Question
                 </button>
             </div>

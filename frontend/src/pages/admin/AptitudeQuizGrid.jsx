@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { aptitudeApi } from "../../api/aptitude";
-import { Plus, Trash2, Edit3, HelpCircle, AlertCircle, Loader2, ImageIcon, Users } from "lucide-react";
+import { Plus, Trash2, Edit3, HelpCircle, AlertCircle, Loader2, ImageIcon, Users, Brain } from "lucide-react";
 
 export default function AptitudeQuizGrid() {
     const [quizzes, setQuizzes] = useState([]);
@@ -223,9 +223,12 @@ export default function AptitudeQuizGrid() {
 
             {isOpen && (
                 <div className="fixed inset-0 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4 z-50 animate-fadeIn">
-                    <div className="bg-[#0D0B14] border border-white/10 rounded-2xl w-full max-w-md p-6 shadow-2xl relative">
-                        <h3 className="text-lg font-bold mb-4">
-                            {isEditMode ? "Modify Aptitude Settings" : "Initialize Aptitude Quiz"}
+                    <div className="bg-[#0D0B14] border border-white/10 rounded-2xl w-full max-w-md p-6 shadow-2xl relative overflow-hidden">
+                        <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-violet-500 to-transparent" />
+
+                        <h3 className="text-lg font-bold mb-4 flex items-center gap-2">
+                            <Brain size={18} className="text-violet-400" />
+                            {isEditMode ? "Modify Aptitude Quiz" : "Initialize Aptitude Quiz"}
                         </h3>
 
                         {apiError && (
@@ -283,11 +286,11 @@ export default function AptitudeQuizGrid() {
                                 <input
                                     type="checkbox"
                                     id="isActive"
-                                    className="accent-violet-600 scale-110"
+                                    className="rounded border-white/10 bg-white/[0.03] text-violet-500 focus:ring-violet-500"
                                     checked={form.isActive}
                                     onChange={e => setForm({ ...form, isActive: e.target.checked })}
                                 />
-                                <label htmlFor="isActive" className="text-white/70 select-none cursor-pointer">Module Instance is Active</label>
+                                <label htmlFor="isActive" className="text-white/70 select-none cursor-pointer">Activate this Aptitude Quiz Module</label>
                             </div>
 
                             <div className="flex items-center justify-end gap-2.5 pt-4 border-t border-white/5 mt-6">
@@ -299,10 +302,10 @@ export default function AptitudeQuizGrid() {
                                 </button>
                                 <button
                                     type="submit" disabled={submitting}
-                                    className="bg-violet-600 hover:bg-violet-500 text-white px-4 py-2 rounded-lg font-semibold transition-colors flex items-center gap-1.5"
+                                    className="bg-gradient-to-r from-violet-500 to-violet-700 hover:from-violet-400 hover:to-violet-600 text-white px-4 py-2 rounded-lg font-semibold transition-all shadow-glow flex items-center gap-1.5"
                                 >
                                     {submitting && <Loader2 size={12} className="animate-spin" />}
-                                    {isEditMode ? "Update Module" : "Save Module"}
+                                    {isEditMode ? "Update Quiz" : "Create Quiz"}
                                 </button>
                             </div>
                         </form>
