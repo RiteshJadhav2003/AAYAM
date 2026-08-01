@@ -2,7 +2,7 @@
 import { aptitudeApi } from "../../api/aptitude";
 import { useAuth } from "../../context/AuthContext";
 import { Link } from "react-router-dom";
-import { Brain, Calendar, FileText, Play, Eye, X, Loader2 } from "lucide-react";
+import { BrainCircuit, Calendar, FileText, Play, Eye, X, Loader2, CheckCircle2, XCircle } from "lucide-react";
 
 export default function AptitudeStudentHub() {
     const { user } = useAuth();
@@ -45,6 +45,18 @@ export default function AptitudeStudentHub() {
         }
     };
 
+    // Technical is objectively scored - `analysis` holds a JSON-serialized
+    // QuizEvaluationResultDto (score%, correct count, per-question green/red)
+    // rather than free-text like Aptitude/Behavioral's Gemini output.
+    const parsedEvaluation = (() => {
+        if (!selectedReport?.analysis) return null;
+        try {
+            return JSON.parse(selectedReport.analysis);
+        } catch {
+            return null;
+        }
+    })();
+
     if (loading) return <div className="min-h-screen bg-ink flex items-center justify-center"><Loader2 className="animate-spin text-violet-500" size={32} /></div>;
 
     return (
@@ -53,7 +65,7 @@ export default function AptitudeStudentHub() {
             {/* SECTION A: AVAILABLE LIVE ASSESSMENTS */}
             <div>
                 <h2 className="font-display text-xl font-bold mb-4 flex items-center gap-2">
-                    <Brain className="text-violet-400" size={18} /> Active Aptitude Assessment Modules
+                    <BrainCircuit className="text-violet-400" size={18} /> Active Aptitude Assessment Modules
                 </h2>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     {quizzes.map(q => (
@@ -122,15 +134,49 @@ export default function AptitudeStudentHub() {
 
                         <div className="space-y-6">
                             <div>
-                                <span className="text-[10px] font-mono tracking-widest uppercase text-violet-400">Psychometric Diagnostic Evaluation</span>
+                                <span className="text-[10px] font-mono tracking-widest uppercase text-violet-400">Aptitude Assessment Report</span>
                                 <h3 className="text-xl font-bold mt-1">{selectedReport.quizTitle}</h3>
-                                <p className="text-white/30 text-xs mt-1">Completed Candidate Matrix Instance Summary Profile ID: #{selectedReport.id}</p>
+                                <p className="text-white/30 text-xs mt-1">Submission ID: #{selectedReport.id}</p>
                             </div>
 
-                            {/* Clean, custom CSS block format wrapper template mapping out internal raw markdown feedback */}
-                            <div className="prose prose-invert max-w-none text-xs text-white/70 leading-relaxed space-y-4 bg-white/[0.01] border border-white/5 rounded-xl p-5 overflow-y-auto max-h-[70vh] font-sans whitespace-pre-wrap">
-                                {selectedReport.analysis || "Compiling intelligence report metrics..."}
-                            </div>
+                            {parsedEvaluation ? (
+                                <>
+                                    <div className="flex items-center gap-4 bg-white/[0.01] border border-white/5 rounded-xl p-5">
+                                        <div className="text-3xl font-bold text-violet-400">{parsedEvaluation.scorePercentage}%</div>
+                                        <div className="text-xs text-white/50">
+                                            {parsedEvaluation.correctCount} of {parsedEvaluation.totalQuestions} correct
+                                        </div>
+                                    </div>
+
+                                    <div className="space-y-3">
+                                        {(parsedEvaluation.evaluations || []).map((ev, idx) => (
+                                            <div
+                                                key={ev.questionId ?? idx}
+                                                className={`p-4 rounded-xl border text-xs ${ev.isCorrect ? 'bg-emerald-500/5 border-emerald-500/20' : 'bg-rose-500/5 border-rose-500/20'}`}
+                                            >
+                                                <div className="flex items-start gap-2">
+                                                    {ev.isCorrect ? (
+                                                        <CheckCircle2 size={14} className="text-emerald-400 mt-0.5 shrink-0" />
+                                                    ) : (
+                                                        <XCircle size={14} className="text-rose-400 mt-0.5 shrink-0" />
+                                                    )}
+                                                    <div className="space-y-1">
+                                                        <p className="text-white/80">{ev.questionText}</p>
+                                                        <p className="text-white/40">Your answer: <span className="text-white/70">{ev.submittedAnswer || "—"}</span></p>
+                                                        {!ev.isCorrect && (
+                                                            <p className="text-white/40">Correct answer: <span className="text-emerald-400">{ev.correctAnswer}</span></p>
+                                                        )}
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        ))}
+                                    </div>
+                                </>
+                            ) : (
+                                <div className="bg-white/[0.01] border border-white/5 rounded-xl p-5 text-xs text-white/40">
+                                    Score breakdown is being compiled...
+                                </div>
+                            )}
                         </div>
                     </div>
                 </div>
