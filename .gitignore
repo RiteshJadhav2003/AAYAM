@@ -37,3 +37,8 @@ Thumbs.db
 # ========================================
 
 .env
+# ================================
+# Spring Boot / Maven
+# ================================
+
+backend/spring-boot-services/app/target/
