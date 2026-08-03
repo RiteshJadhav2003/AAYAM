@@ -30,6 +30,7 @@ import TechnicalUserHistoryPortal from "./pages/admin/TechnicalUserHistoryPortal
 
 // User Views (Check if your folder is named 'User' or 'user' in VS Code)
 import TechnicalAptitude from "./pages/User/TechnicalAptitude";
+import TechnicalAptitudeHub from "./pages/User/TechnicalAptitudeHub";
 import TechnicalQuizTake from "./pages/User/TechnicalQuizTake";
 import TechnicalStudentHub from "./pages/User/TechnicalStudentHub";
 import TechnicalReportView from "./pages/User/TechnicalReportView";
@@ -177,6 +178,16 @@ export default function App() {
                         element={
                             <ProtectedRoute>
                                 <AptitudeReportView />
+                            </ProtectedRoute>
+                        }
+                    />
+
+                    {/* Technical + Aptitude Hub (User) - the dashboard's "Technical Aptitude" card lands here first */}
+                    <Route
+                        path="/technical-aptitude-hub"
+                        element={
+                            <ProtectedRoute>
+                                <TechnicalAptitudeHub />
                             </ProtectedRoute>
                         }
                     />
