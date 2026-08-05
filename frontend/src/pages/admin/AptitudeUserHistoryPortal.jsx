@@ -2,7 +2,7 @@
 import { useEffect, useState, useContext } from "react";
 import { useParams, Link, UNSAFE_NavigationContext, MemoryRouter } from "react-router-dom";
 import { aptitudeApi } from "../../api/aptitude";
-import { ArrowLeft, Loader2, FileText, Calendar, Eye, X } from "lucide-react";
+import { ArrowLeft, Loader2, FileText, Calendar, Eye, X, CheckCircle2, XCircle } from "lucide-react";
 
 function AptitudeUserHistoryContent() {
     const { userId } = useParams();
@@ -48,6 +48,17 @@ function AptitudeUserHistoryContent() {
             setFetchingReport(false);
         }
     };
+
+    // Technical is objectively scored - `analysis` holds a JSON-serialized
+    // QuizEvaluationResultDto rather than free-text.
+    const parsedEvaluation = (() => {
+        if (!selectedReport?.analysis) return null;
+        try {
+            return JSON.parse(selectedReport.analysis);
+        } catch {
+            return null;
+        }
+    })();
 
     if (loading) {
         return (
@@ -136,15 +147,49 @@ function AptitudeUserHistoryContent() {
 
                         <div className="space-y-6">
                             <div>
-                                <span className="text-[10px] font-mono tracking-widest uppercase text-violet-400">Psychometric Diagnostic Evaluation (Admin View)</span>
+                                <span className="text-[10px] font-mono tracking-widest uppercase text-violet-400">Aptitude Assessment Report (Admin View)</span>
                                 <h3 className="text-xl font-bold mt-1">{selectedReport.quizTitle}</h3>
-                                <p className="text-white/30 text-xs mt-1">Completed Candidate Matrix Instance Summary Profile ID: #{selectedReport.id}</p>
+                                <p className="text-white/30 text-xs mt-1">Submission ID: #{selectedReport.id}</p>
                             </div>
 
-                            {/* Raw markdown evaluation panel block */}
-                            <div className="prose prose-invert max-w-none text-xs text-white/70 leading-relaxed space-y-4 bg-white/[0.01] border border-white/5 rounded-xl p-5 overflow-y-auto max-h-[70vh] font-sans whitespace-pre-wrap">
-                                {selectedReport.analysis || "Compiling intelligence report metrics..."}
-                            </div>
+                            {parsedEvaluation ? (
+                                <>
+                                    <div className="flex items-center gap-4 bg-white/[0.01] border border-white/5 rounded-xl p-5">
+                                        <div className="text-3xl font-bold text-violet-400">{parsedEvaluation.scorePercentage}%</div>
+                                        <div className="text-xs text-white/50">
+                                            {parsedEvaluation.correctCount} of {parsedEvaluation.totalQuestions} correct
+                                        </div>
+                                    </div>
+
+                                    <div className="space-y-3">
+                                        {(parsedEvaluation.evaluations || []).map((ev, idx) => (
+                                            <div
+                                                key={ev.questionId ?? idx}
+                                                className={`p-4 rounded-xl border text-xs ${ev.isCorrect ? 'bg-emerald-500/5 border-emerald-500/20' : 'bg-rose-500/5 border-rose-500/20'}`}
+                                            >
+                                                <div className="flex items-start gap-2">
+                                                    {ev.isCorrect ? (
+                                                        <CheckCircle2 size={14} className="text-emerald-400 mt-0.5 shrink-0" />
+                                                    ) : (
+                                                        <XCircle size={14} className="text-rose-400 mt-0.5 shrink-0" />
+                                                    )}
+                                                    <div className="space-y-1">
+                                                        <p className="text-white/80">{ev.questionText}</p>
+                                                        <p className="text-white/40">Submitted answer: <span className="text-white/70">{ev.submittedAnswer || "—"}</span></p>
+                                                        {!ev.isCorrect && (
+                                                            <p className="text-white/40">Correct answer: <span className="text-emerald-400">{ev.correctAnswer}</span></p>
+                                                        )}
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        ))}
+                                    </div>
+                                </>
+                            ) : (
+                                <div className="bg-white/[0.01] border border-white/5 rounded-xl p-5 text-xs text-white/40">
+                                    Score breakdown is being compiled...
+                                </div>
+                            )}
                         </div>
                     </div>
                 </div>

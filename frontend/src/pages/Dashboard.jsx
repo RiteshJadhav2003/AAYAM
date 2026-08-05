@@ -58,7 +58,7 @@ export default function Dashboard() {
             adminLink: "/admin/technical-aptitude",
 
             // Student page
-            studentLink: "/technical-aptitude"
+            studentLink: "/technical-aptitude-hub"
         },
         {
             id: "coding",

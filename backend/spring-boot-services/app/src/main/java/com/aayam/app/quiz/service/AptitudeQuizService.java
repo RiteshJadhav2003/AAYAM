@@ -1,6 +1,5 @@
 package com.aayam.app.quiz.service;
 
-import com.aayam.app.common.ai.GeminiClient;
 import com.aayam.app.common.exception.BadRequestException;
 import com.aayam.app.common.exception.NotFoundException;
 import com.aayam.app.common.identity.AppUser;
@@ -11,7 +10,7 @@ import com.aayam.app.quiz.entity.AptitudeQuiz;
 import com.aayam.app.quiz.entity.AptitudeQuizResponse;
 import com.aayam.app.quiz.repository.AptitudeQuizRepository;
 import com.aayam.app.quiz.repository.AptitudeQuizResponseRepository;
-import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import org.springframework.stereotype.Service;
 
@@ -21,16 +20,20 @@ import java.util.*;
 import java.util.stream.Collectors;
 
 /**
- * Aptitude quizzes are psychometric (weighted-option, trait-scored) - same
- * shape as Behavioral, just a different topic - so this service deliberately
- * mirrors StudentBehavioralQuizController.cs / AdminBehavioralQuizController.cs
- * turn for turn: same session start/resume/expire rules, same anti-loop
- * guard, same "InProgress" / "Submitted" / "Expired" status vocabulary.
+ * Aptitude quizzes are objective (single-correct-option MCQ) - this service
+ * mirrors TechnicalQuizService exactly: same session lifecycle, same
+ * objective scoring approach, same status vocabulary. Submission is scored
+ * deterministically against each question's correctOptionIndex, producing a
+ * QuizEvaluationResultDto (score%, correct count, and a green/red
+ * per-question breakdown).
  *
- * analyzeSubmission() calls the same Gemini endpoint CallGeminiStudioApi()
- * does on the .NET side (see GeminiClient), with a deterministic trait/point
- * tally as the fallback if the call fails or no key is configured - a
- * flaky third-party API should never be able to block a quiz submission.
+ * The session lifecycle (start/resume/expire, anti-loop guard) mirrors
+ * StudentBehavioralQuizController.cs, same as Technical.
+ *
+ * The evaluation result is serialized into the same `geminiAnalysis` column
+ * the entity already had (repurposed as a generic "analysis payload" column
+ * rather than adding + migrating a new one) - toHistoryItemDto() below is
+ * the only place that needs to know that.
  */
 @Service
 public class AptitudeQuizService {
@@ -42,18 +45,15 @@ public class AptitudeQuizService {
     private final AptitudeQuizRepository quizRepository;
     private final AptitudeQuizResponseRepository responseRepository;
     private final AppUserRepository appUserRepository;
-    private final GeminiClient geminiClient;
     private final ObjectMapper objectMapper;
 
     public AptitudeQuizService(AptitudeQuizRepository quizRepository,
-                                AptitudeQuizResponseRepository responseRepository,
-                                AppUserRepository appUserRepository,
-                                GeminiClient geminiClient,
-                                ObjectMapper objectMapper) {
+                                 AptitudeQuizResponseRepository responseRepository,
+                                 AppUserRepository appUserRepository,
+                                 ObjectMapper objectMapper) {
         this.quizRepository = quizRepository;
         this.responseRepository = responseRepository;
         this.appUserRepository = appUserRepository;
-        this.geminiClient = geminiClient;
         this.objectMapper = objectMapper;
     }
 
@@ -108,7 +108,7 @@ public class AptitudeQuizService {
         quizRepository.deleteById(id);
     }
 
-    // ---------- Student session flow (mirrors StudentBehavioralQuizController.StartQuiz) ----------
+    // ---------- Student session flow ----------
 
     public StartSessionResponseDto startOrResumeQuiz(Integer quizId, Integer userId) {
         AptitudeQuiz quiz = quizRepository.findById(quizId)
@@ -135,8 +135,6 @@ public class AptitudeQuizService {
                     .build();
         }
 
-        // Anti-loop guard: don't let a refresh/back-button instantly spin up a
-        // fresh retake within 15 seconds of a just-completed submission.
         responseRepository.findFirstByAptitudeQuizIdAndUserIdAndStatusOrderBySubmittedAtDesc(
                         quizId, userId, STATUS_SUBMITTED)
                 .filter(last -> last.getSubmittedAt() != null
@@ -160,7 +158,7 @@ public class AptitudeQuizService {
                 .build();
     }
 
-    // ---------- Submit (mirrors StudentBehavioralQuizController.SubmitQuizAnswers) ----------
+    // ---------- Submit + objective scoring ----------
 
     public QuizResponseDto submitSession(Integer responseId, QuizSubmissionDto submissionDto) {
         AptitudeQuizResponse session = responseRepository.findById(responseId)
@@ -175,7 +173,8 @@ public class AptitudeQuizService {
             session.setAnswersJson(objectMapper.writeValueAsString(answers));
 
             AptitudeQuiz quiz = quizRepository.findById(session.getAptitudeQuizId()).orElse(null);
-            session.setGeminiAnalysis(analyzeSubmission(quiz, answers));
+            QuizEvaluationResultDto evaluation = scoreSubmission(quiz, answers);
+            session.setGeminiAnalysis(objectMapper.writeValueAsString(evaluation));
             session.setSubmittedAt(LocalDateTime.now());
             session.setStatus(STATUS_SUBMITTED);
 
@@ -189,100 +188,65 @@ public class AptitudeQuizService {
                     .geminiAnalysis(saved.getGeminiAnalysis())
                     .status(saved.getStatus())
                     .build();
+        } catch (BadRequestException e) {
+            throw e;
         } catch (Exception e) {
             throw new RuntimeException("Failed to process aptitude quiz submission", e);
         }
     }
 
-    /**
-     * Builds the same structured Q&A text .NET's CallGeminiStudioApi() does,
-     * asks Gemini for a psychometric analysis, and falls back to a
-     * deterministic trait/point tally if Gemini isn't configured or the
-     * call fails for any reason (network blip, quota, etc.) - a third-party
-     * API being flaky should never block a student's submission.
-     */
-    private String analyzeSubmission(AptitudeQuiz quiz, Map<String, String> answers) {
+    private QuizEvaluationResultDto scoreSubmission(AptitudeQuiz quiz, Map<String, String> answers) {
         if (quiz == null || quiz.getQuestions().isEmpty()) {
-            return "No questions were available to analyze for this attempt.";
+            return QuizEvaluationResultDto.builder()
+                    .totalQuestions(0).correctCount(0).scorePercentage(0.0)
+                    .evaluations(List.of())
+                    .build();
         }
 
-        if (geminiClient.isConfigured()) {
-            String structuredQA = buildStructuredQA(quiz, answers);
-            String prompt = """
-                    You are a distinguished Industrial-Organizational Psychologist.
-                    Analyze the candidate's answers below from the Aptitude Evaluation Quiz titled '%s'.
-
-                    Candidate's Answers:
-                    %s
-
-                    Evaluate the candidate and generate a professional, structured JSON report containing:
-                    - An Overall Aptitude Score (integer 0-100)
-                    - Detailed score breakdown for the traits observed in their answers
-                    - Core Strengths observed
-                    - Key Areas for Improvement
-                    - A comprehensive executive critique summary.
-
-                    IMPORTANT: Respond ONLY with a valid, clean JSON object. Do not include any conversational text outside of the JSON structure.
-                    """.formatted(quiz.getTitle(), structuredQA);
-
-            String geminiResult = geminiClient.generate(prompt);
-            if (geminiResult != null) {
-                return geminiResult;
-            }
-        }
-
-        return deterministicTraitSummary(quiz, answers);
-    }
-
-    private String buildStructuredQA(AptitudeQuiz quiz, Map<String, String> answers) {
-        List<String> qaList = new ArrayList<>();
-        for (AptitudeQuestion question : quiz.getQuestions()) {
-            String submitted = answers.get(String.valueOf(question.getId()));
-            if (submitted != null) {
-                qaList.add("Question: \"" + question.getQuestionText() + "\"\nCandidate Selection: \"" + submitted + "\"");
-            }
-        }
-        return String.join("\n\n", qaList);
-    }
-
-    private String deterministicTraitSummary(AptitudeQuiz quiz, Map<String, String> answers) {
-        Map<String, Integer> traitTotals = new LinkedHashMap<>();
-        int answered = 0;
+        List<AnswerEvaluationDto> evaluations = new ArrayList<>();
+        int correctCount = 0;
 
         for (AptitudeQuestion question : quiz.getQuestions()) {
             String submitted = answers.get(String.valueOf(question.getId()));
-            if (submitted == null) continue;
-            answered++;
 
+            List<String> options;
             try {
-                JsonNode options = objectMapper.readTree(question.getOptions());
-                for (JsonNode opt : options) {
-                    String text = opt.path("text").asText("");
-                    if (text.equalsIgnoreCase(submitted)) {
-                        String trait = opt.path("trait").asText("General");
-                        int points = opt.path("points").asInt(0);
-                        traitTotals.merge(trait, points, Integer::sum);
-                        break;
-                    }
-                }
-            } catch (Exception ignored) {
-                // Malformed options JSON for this question - skip scoring it, don't fail the whole submission.
+                options = objectMapper.readValue(question.getOptions(), new TypeReference<List<String>>() {});
+            } catch (Exception e) {
+                options = List.of();
             }
+
+            String correctAnswerText = (question.getCorrectOptionIndex() != null
+                    && question.getCorrectOptionIndex() >= 0
+                    && question.getCorrectOptionIndex() < options.size())
+                    ? options.get(question.getCorrectOptionIndex())
+                    : null;
+
+            boolean isCorrect = submitted != null && correctAnswerText != null
+                    && submitted.trim().equalsIgnoreCase(correctAnswerText.trim());
+            if (isCorrect) correctCount++;
+
+            evaluations.add(AnswerEvaluationDto.builder()
+                    .questionId(question.getId())
+                    .questionText(question.getQuestionText())
+                    .submittedAnswer(submitted)
+                    .correctAnswer(correctAnswerText)
+                    .isCorrect(isCorrect)
+                    .build());
         }
 
-        StringBuilder sb = new StringBuilder();
-        sb.append("Aptitude Assessment Summary\n");
-        sb.append("Answered ").append(answered).append(" of ").append(quiz.getQuestions().size()).append(" questions.\n\n");
-        if (traitTotals.isEmpty()) {
-            sb.append("No scoring data could be derived from the submitted answers.");
-        } else {
-            sb.append("Trait breakdown:\n");
-            traitTotals.forEach((trait, total) -> sb.append("- ").append(trait).append(": ").append(total).append(" pts\n"));
-        }
-        return sb.toString();
+        int total = quiz.getQuestions().size();
+        double percentage = total > 0 ? Math.round((correctCount * 10000.0) / total) / 100.0 : 0.0;
+
+        return QuizEvaluationResultDto.builder()
+                .totalQuestions(total)
+                .correctCount(correctCount)
+                .scorePercentage(percentage)
+                .evaluations(evaluations)
+                .build();
     }
 
-    // ---------- History / report (mirrors GetStudentHistory / GetReportDetails) ----------
+    // ---------- History / report ----------
 
     public List<QuizHistoryItemDto> getStudentHistory(Integer userId) {
         return responseRepository.findByUserId(userId).stream()
@@ -298,7 +262,7 @@ public class AptitudeQuizService {
         return toHistoryItemDto(response);
     }
 
-    // ---------- Admin global tracking (mirrors GetGlobalUsers / GetGlobalHistory) ----------
+    // ---------- Admin global tracking ----------
 
     public List<QuizHistoryItemDto> getGlobalHistory() {
         return responseRepository.findAllByOrderByStartedAtDesc().stream()
@@ -340,7 +304,7 @@ public class AptitudeQuizService {
                 .startedAt(response.getStartedAt())
                 .submittedAt(response.getSubmittedAt())
                 .status(response.getStatus())
-                .analysis(response.getGeminiAnalysis())
+                .analysis(response.getGeminiAnalysis()) // JSON-serialized QuizEvaluationResultDto
                 .build();
     }
 }
