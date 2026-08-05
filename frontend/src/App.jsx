@@ -1,4 +1,4 @@
-﻿import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
+import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import { AuthProvider, useAuth } from "./context/AuthContext"; 
 import ProtectedRoute from "./components/ProtectedRoute";
 import AdminRoute from "./components/AdminRoute";
@@ -41,6 +41,7 @@ import BehavioralQuizList from "./pages/User/BehavioralQuizList";
 import BehavioralStudentHub from "./pages/User/BehavioralStudentHub";
 import QuizTake from "./pages/User/QuizTake";
 import BehavioralReportView from "./pages/User/BehavioralReportView";
+import ResumeAnalysis from "./pages/User/ResumeAnalysis";
 
 import { Loader2 } from "lucide-react";
 
@@ -109,6 +110,14 @@ export default function App() {
                         element={
                             <ProtectedRoute>
                                 <Dashboard />
+                            </ProtectedRoute>
+                        }
+                    />
+                    <Route
+                        path="/resume-analysis"
+                        element={
+                            <ProtectedRoute>
+                                <ResumeAnalysis />
                             </ProtectedRoute>
                         }
                     />

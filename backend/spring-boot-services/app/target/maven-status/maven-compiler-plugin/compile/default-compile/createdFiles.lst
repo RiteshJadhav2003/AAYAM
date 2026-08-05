@@ -4,10 +4,13 @@ com\aayam\app\quiz\entity\AptitudeQuiz$AptitudeQuizBuilder.class
 com\aayam\app\quiz\dto\QuizResponseDto.class
 com\aayam\app\quiz\dto\QuizSubmissionDto$QuizSubmissionDtoBuilder.class
 com\aayam\app\common\config\OpenApiConfig.class
+com\aayam\app\resume\service\ResumeAnalysisService.class
 com\aayam\app\common\util\JwtUtil.class
 com\aayam\app\common\exception\NotFoundException.class
+com\aayam\app\resume\dto\ResumeAnalysisResponseDto$CompanyReadiness.class
 com\aayam\app\common\identity\AppUser.class
 com\aayam\app\quiz\entity\AptitudeQuestion.class
+com\aayam\app\resume\dto\ResumeAnalysisResponseDto$CompanyReadiness$CompanyReadinessBuilder.class
 com\aayam\app\quiz\service\TechnicalQuestionService.class
 com\aayam\app\quiz\dto\GlobalUserActivityDto$GlobalUserActivityDtoBuilder.class
 com\aayam\app\quiz\dto\QuizSessionDto.class
@@ -26,6 +29,7 @@ com\aayam\app\quiz\dao\TechnicalQuizDaoImpl.class
 com\aayam\app\common\exception\GlobalExceptionHandler.class
 com\aayam\app\quiz\entity\AptitudeQuizResponse$AptitudeQuizResponseBuilder.class
 com\aayam\app\quiz\service\TechnicalQuizService$1.class
+com\aayam\app\resume\controller\ResumeAnalysisController.class
 com\aayam\app\quiz\dto\QuizSessionDto$QuizSessionDtoBuilder.class
 com\aayam\app\quiz\repository\TechnicalQuestionRepository.class
 com\aayam\app\quiz\repository\TechnicalQuizRepository.class
@@ -33,7 +37,9 @@ com\aayam\app\quiz\controller\AptitudeQuizController.class
 com\aayam\app\quiz\dto\AnswerEvaluationDto.class
 com\aayam\app\quiz\dto\TechnicalQuestionResponseDto.class
 com\aayam\app\quiz\dto\StartSessionResponseDto.class
+com\aayam\app\resume\service\PdfTextExtractorService.class
 com\aayam\app\quiz\service\AptitudeQuizService.class
+com\aayam\app\resume\dto\ResumeAnalysisResponseDto$ResumeAnalysisResponseDtoBuilder.class
 com\aayam\app\quiz\entity\TechnicalQuizResponse$TechnicalQuizResponseBuilder.class
 com\aayam\app\quiz\dto\TechnicalQuestionResponseDto$TechnicalQuestionResponseDtoBuilder.class
 com\aayam\app\quiz\entity\AptitudeQuizResponse.class
@@ -50,10 +56,12 @@ com\aayam\app\quiz\dao\TechnicalQuizDao.class
 com\aayam\app\quiz\dao\AptitudeQuizDaoImpl.class
 com\aayam\app\quiz\entity\TechnicalQuiz$TechnicalQuizBuilder.class
 com\aayam\app\quiz\dao\AptitudeQuizDao.class
+com\aayam\app\resume\service\DocxTextExtractorService.class
 com\aayam\app\quiz\dto\AnswerEvaluationDto$AnswerEvaluationDtoBuilder.class
 com\aayam\app\quiz\dto\QuizEvaluationResultDto.class
 com\aayam\app\quiz\controller\AdminQuestionController.class
 com\aayam\app\quiz\entity\AptitudeQuestion$AptitudeQuestionBuilder.class
+com\aayam\app\resume\dto\ResumeAnalysisResponseDto.class
 com\aayam\app\quiz\service\TechnicalQuizService.class
 com\aayam\app\quiz\entity\TechnicalQuestion.class
 com\aayam\app\quiz\controller\TechnicalQuizController.class

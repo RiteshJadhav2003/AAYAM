@@ -4,8 +4,8 @@ server:
 spring:
   datasource:
     url: jdbc:mysql://localhost:3306/AAYAM_DB?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
-    username: aayam
-    password: aayam2026
+    username: root
+    password: admin123
     driver-class-name: com.mysql.cj.jdbc.Driver
 
   jpa:

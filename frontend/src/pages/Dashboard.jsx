@@ -1,4 +1,4 @@
-import { LogOut, ShieldCheck, Brain, Code, Terminal, FileText, ArrowRight } from "lucide-react";
+import { LogOut, ShieldCheck, Brain, Code, Terminal, FileText, ArrowRight, Sparkles } from "lucide-react";
 import { Link, useNavigate } from "react-router-dom"; // 🚀 Added useNavigate for history replacement control
 import { useAuth } from "../context/AuthContext";
 
@@ -26,6 +26,16 @@ export default function Dashboard() {
     };
 
     const tracks = [
+        {
+            id: "resume-analysis",
+            title: "AI Resume Analysis",
+            desc: "Upload candidate resume for instant ATS scoring, recruiter feedback, missing keywords, and placement readiness evaluation.",
+            icon: Sparkles,
+            color: "from-pink-500 via-purple-600 to-indigo-600",
+            shadow: "shadow-purple-500/10",
+            adminLink: "/resume-analysis",
+            studentLink: "/resume-analysis"
+        },
         {
             id: "behavioral",
             title: "Behavioral Analysis",
