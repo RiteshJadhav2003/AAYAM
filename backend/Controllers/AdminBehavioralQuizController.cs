@@ -1,4 +1,4 @@
-﻿using AayamApi.Data;
+using AayamApi.Data;
 using AayamApi.Models;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
@@ -155,9 +155,18 @@ namespace AayamApi.Controllers
             if (!ModelState.IsValid)
                 return BadRequest(ModelState);
 
-            var quizExists = await _context.BehavioralQuizzes.AnyAsync(q => q.Id == question.BehavioralQuizId);
-            if (!quizExists)
+            var quiz = await _context.BehavioralQuizzes
+                .Include(q => q.Questions)
+                .FirstOrDefaultAsync(q => q.Id == question.BehavioralQuizId);
+
+            if (quiz == null)
                 return BadRequest(new { message = "The target behavioral quiz does not exist." });
+
+            // Enforce Question Limit
+            if (quiz.TotalQuestionsAllowed > 0 && quiz.Questions != null && quiz.Questions.Count >= quiz.TotalQuestionsAllowed)
+            {
+                return BadRequest(new { message = $"Limit Exceeded: This quiz is configured with a limit of {quiz.TotalQuestionsAllowed} question(s). You cannot add more questions." });
+            }
 
             // Prevent accidental double posts/duplicate question text inside the SAME quiz
             bool questionExistsInQuiz = await _context.BehavioralQuestions
@@ -248,6 +257,25 @@ namespace AayamApi.Controllers
         [HttpGet("global-history")]
         public async Task<IActionResult> GetGlobalHistory()
         {
+            var inProgressSessions = await _context.BehavioralQuizResponses
+                .Include(r => r.BehavioralQuiz)
+                .Where(r => r.Status == "InProgress")
+                .ToListAsync();
+
+            bool updated = false;
+            foreach (var s in inProgressSessions)
+            {
+                if (s.BehavioralQuiz != null && (DateTime.UtcNow - s.StartedAt).TotalMinutes >= s.BehavioralQuiz.DurationInMinutes)
+                {
+                    s.Status = "Expired";
+                    updated = true;
+                }
+            }
+            if (updated)
+            {
+                await _context.SaveChangesAsync();
+            }
+
             var globalHistory = await _context.BehavioralQuizResponses
                 .Include(r => r.BehavioralQuiz)
                 .Include(r => r.User)

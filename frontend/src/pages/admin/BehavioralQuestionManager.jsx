@@ -1,4 +1,4 @@
-﻿import { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { useParams, Link } from "react-router-dom";
 import { behavioralApi } from "../../api/behavioral";
 import { Plus, Trash2, Edit3, ArrowLeft, Loader2, AlertCircle, Sparkles } from "lucide-react";
@@ -70,6 +70,11 @@ export default function BehavioralQuestionsManager() {
     };
 
     const handleOpenCreate = () => {
+        if (quiz?.totalQuestionsAllowed > 0 && questions.length >= quiz.totalQuestionsAllowed) {
+            alert(`Limit Exceeded: This quiz is configured with a limit of ${quiz.totalQuestionsAllowed} question(s). You cannot add more questions.`);
+            return;
+        }
+
         setIsEditMode(false);
         setEditingQuestionId(null);
         setQuestionText("");
@@ -151,9 +156,28 @@ export default function BehavioralQuestionsManager() {
                         <ArrowLeft size={12} /> Back to Management Matrix
                     </Link>
                     <h2 className="font-display text-2xl font-bold tracking-tight">{quiz?.title || "Loading Module..."}</h2>
-                    <p className="text-xs text-white/40 mt-1 max-w-xl">{quiz?.description}</p>
+                    <div className="flex items-center gap-3 mt-1">
+                        <p className="text-xs text-white/40 max-w-xl">{quiz?.description}</p>
+                        {quiz?.totalQuestionsAllowed > 0 && (
+                            <span className={`text-[11px] font-bold px-2.5 py-0.5 rounded-md border ${
+                                questions.length >= quiz.totalQuestionsAllowed
+                                    ? "bg-amber-500/10 text-amber-300 border-amber-500/20"
+                                    : "bg-violet-500/10 text-violet-300 border-violet-500/20"
+                            }`}>
+                                Questions: {questions.length} / {quiz.totalQuestionsAllowed} {questions.length >= quiz.totalQuestionsAllowed ? "(Limit Reached)" : ""}
+                            </span>
+                        )}
+                    </div>
                 </div>
-                <button onClick={handleOpenCreate} className="flex items-center gap-2 text-xs font-semibold bg-gradient-to-r from-violet-500 to-violet-700 hover:from-violet-400 hover:to-violet-600 px-4 py-2.5 rounded-xl transition-all shadow-glow">
+                <button
+                    onClick={handleOpenCreate}
+                    disabled={quiz?.totalQuestionsAllowed > 0 && questions.length >= quiz.totalQuestionsAllowed}
+                    className={`flex items-center gap-2 text-xs font-semibold px-4 py-2.5 rounded-xl transition-all shadow-glow ${
+                        quiz?.totalQuestionsAllowed > 0 && questions.length >= quiz.totalQuestionsAllowed
+                            ? "bg-white/5 text-white/40 cursor-not-allowed border border-white/10"
+                            : "bg-gradient-to-r from-violet-500 to-violet-700 hover:from-violet-400 hover:to-violet-600 text-white"
+                    }`}
+                >
                     <Plus size={14} /> Add Psychometric Question
                 </button>
             </div>

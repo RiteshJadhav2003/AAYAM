@@ -26,6 +26,18 @@ export default function Login() {
     e.preventDefault();
     setError("");
 
+    const emailTrimmed = form.email.trim();
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailTrimmed || !emailRegex.test(emailTrimmed)) {
+      setError("Please enter a valid email address.");
+      return;
+    }
+
+    if (!form.password) {
+      setError("Please enter your password.");
+      return;
+    }
+
     if (!captchaToken) {
       setError("Please complete the CAPTCHA.");
       return;

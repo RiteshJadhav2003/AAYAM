@@ -63,12 +63,25 @@ export default function Register() {
   const strengthColor = ["#F43F5E", "#F43F5E", "#FBBF24", "#34E2C0", "#34E2C0"][score];
 
   const validateBaseForm = () => {
-    if (form.password !== form.confirmPassword) {
-      setError("Passwords don't match.");
+    if (!form.name.trim() || form.name.trim().length < 2) {
+      setError("Please enter your full name (at least 2 characters).");
       return false;
     }
-    if (form.password.length < 6) {
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!form.email.trim() || !emailRegex.test(form.email.trim())) {
+      setError("Please enter a valid email address.");
+      return false;
+    }
+    if (form.phone.trim() && form.phone.trim().replace(/\D/g, "").length < 10) {
+      setError("Please enter a valid 10-digit mobile number.");
+      return false;
+    }
+    if (!form.password || form.password.length < 6) {
       setError("Password must be at least 6 characters.");
+      return false;
+    }
+    if (form.password !== form.confirmPassword) {
+      setError("Passwords don't match.");
       return false;
     }
     if (!captchaToken) {

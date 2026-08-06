@@ -44,6 +44,17 @@ import QuizTake from "./pages/User/QuizTake";
 import BehavioralReportView from "./pages/User/BehavioralReportView";
 import ResumeAnalysis from "./pages/User/ResumeAnalysis";
 
+// Assignment Module Pages
+import AdminAssignmentGrid from "./pages/admin/AdminAssignmentGrid";
+import AdminAssignmentSubmissions from "./pages/admin/AdminAssignmentSubmissions";
+import AdminAssignmentEvaluationPage from "./pages/admin/AdminAssignmentEvaluationPage";
+import AdminAssignmentReports from "./pages/admin/AdminAssignmentReports";
+import AssignmentLeaderboardPage from "./pages/admin/AssignmentLeaderboardPage";
+
+import StudentAssignmentList from "./pages/User/StudentAssignmentList";
+import StudentAssignmentTake from "./pages/User/StudentAssignmentTake";
+import StudentAssignmentHistory from "./pages/User/StudentAssignmentHistory";
+
 import { Loader2 } from "lucide-react";
 
 // 🔐 Dedicated Public Gate Guard: Prevents active sessions from clicking "Back" into auth pages
@@ -354,6 +365,73 @@ export default function App() {
                             <AdminRoute>
                                 <AdminUserHistoryPortal />
                             </AdminRoute>
+                        }
+                    />
+
+                    {/* Assignment Module (User & Admin) */}
+                    <Route
+                        path="/student/assignments"
+                        element={
+                            <ProtectedRoute>
+                                <StudentAssignmentList />
+                            </ProtectedRoute>
+                        }
+                    />
+                    <Route
+                        path="/student/assignments/:id"
+                        element={
+                            <ProtectedRoute>
+                                <StudentAssignmentTake />
+                            </ProtectedRoute>
+                        }
+                    />
+                    <Route
+                        path="/student/assignments/history"
+                        element={
+                            <ProtectedRoute>
+                                <StudentAssignmentHistory />
+                            </ProtectedRoute>
+                        }
+                    />
+
+                    <Route
+                        path="/admin/assignments"
+                        element={
+                            <AdminRoute>
+                                <AdminAssignmentGrid />
+                            </AdminRoute>
+                        }
+                    />
+                    <Route
+                        path="/admin/assignments/submissions"
+                        element={
+                            <AdminRoute>
+                                <AdminAssignmentSubmissions />
+                            </AdminRoute>
+                        }
+                    />
+                    <Route
+                        path="/admin/assignments/evaluations/:submissionId"
+                        element={
+                            <AdminRoute>
+                                <AdminAssignmentEvaluationPage />
+                            </AdminRoute>
+                        }
+                    />
+                    <Route
+                        path="/admin/assignments/reports"
+                        element={
+                            <AdminRoute>
+                                <AdminAssignmentReports />
+                            </AdminRoute>
+                        }
+                    />
+                    <Route
+                        path="/admin/assignments/leaderboard"
+                        element={
+                            <ProtectedRoute>
+                                <AssignmentLeaderboardPage />
+                            </ProtectedRoute>
                         }
                     />
 

@@ -63,6 +63,7 @@ public class SecurityConfig {
                 .requestMatchers(HttpMethod.DELETE, "/api/quizzes/technical/**").hasRole("ADMIN")
                 .requestMatchers("/api/admin/**").hasRole("ADMIN")
                 .requestMatchers("/api/student/**").authenticated()
+                .requestMatchers("/api/assignments/files/**").authenticated()
                 .requestMatchers("/api/resume/**").authenticated()
                 .anyRequest().authenticated()
             )

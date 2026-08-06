@@ -1,4 +1,4 @@
-﻿using AayamApi.Data;
+using AayamApi.Data;
 using AayamApi.Models;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
