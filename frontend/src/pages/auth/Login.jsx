@@ -26,6 +26,7 @@ export default function Login() {
     e.preventDefault();
     setError("");
 
+<<<<<<< HEAD
     const emailTrimmed = form.email.trim();
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     if (!emailTrimmed || !emailRegex.test(emailTrimmed)) {
@@ -38,6 +39,8 @@ export default function Login() {
       return;
     }
 
+=======
+>>>>>>> master
     if (!captchaToken) {
       setError("Please complete the CAPTCHA.");
       return;

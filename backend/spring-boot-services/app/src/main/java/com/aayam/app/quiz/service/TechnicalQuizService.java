@@ -274,12 +274,34 @@ public class TechnicalQuizService {
     public List<GlobalUserActivityDto> getGlobalUsers() {
         List<Integer> userIds = responseRepository.findAll().stream()
                 .map(TechnicalQuizResponse::getUserId)
+<<<<<<< HEAD
                 .distinct()
                 .collect(Collectors.toList());
 
         return appUserRepository.findAllById(userIds).stream()
                 .map(u -> GlobalUserActivityDto.builder().id(u.getId()).name(u.getName()).email(u.getEmail()).build())
                 .collect(Collectors.toList());
+=======
+                .filter(Objects::nonNull)
+                .distinct()
+                .collect(Collectors.toList());
+
+        List<GlobalUserActivityDto> result = new ArrayList<>();
+        for (Integer uid : userIds) {
+            Optional<AppUser> userOpt = appUserRepository.findById(uid);
+            if (userOpt.isPresent() && userOpt.get().getName() != null && !userOpt.get().getName().isBlank()) {
+                AppUser u = userOpt.get();
+                result.add(GlobalUserActivityDto.builder().id(u.getId()).name(u.getName()).email(u.getEmail()).build());
+            } else {
+                result.add(GlobalUserActivityDto.builder()
+                        .id(uid)
+                        .name("Candidate #" + uid)
+                        .email("candidate" + uid + "@system.local")
+                        .build());
+            }
+        }
+        return result;
+>>>>>>> master
     }
 
     private QuizSessionDto toSessionDto(TechnicalQuizResponse session) {
@@ -295,13 +317,23 @@ public class TechnicalQuizService {
     private QuizHistoryItemDto toHistoryItemDto(TechnicalQuizResponse response) {
         TechnicalQuiz quiz = quizRepository.findById(response.getTechnicalQuizId()).orElse(null);
         AppUser user = appUserRepository.findById(response.getUserId()).orElse(null);
+<<<<<<< HEAD
+=======
+        String name = (user != null && user.getName() != null && !user.getName().isBlank())
+                ? user.getName() : "Candidate #" + response.getUserId();
+
+>>>>>>> master
         return QuizHistoryItemDto.builder()
                 .id(response.getId())
                 .quizId(response.getTechnicalQuizId())
                 .quizTitle(quiz != null ? quiz.getTitle() : "Unknown quiz")
                 .imageUrl(quiz != null ? quiz.getImageUrl() : null)
                 .userId(response.getUserId())
+<<<<<<< HEAD
                 .studentName(user != null ? user.getName() : "Unknown student")
+=======
+                .studentName(name)
+>>>>>>> master
                 .startedAt(response.getStartedAt())
                 .submittedAt(response.getSubmittedAt())
                 .status(response.getStatus())

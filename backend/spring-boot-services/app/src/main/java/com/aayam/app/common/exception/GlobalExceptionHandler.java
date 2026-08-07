@@ -27,6 +27,7 @@ public class GlobalExceptionHandler {
         return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(Map.of("message", ex.getMessage()));
     }
 
+<<<<<<< HEAD
     @ExceptionHandler(org.springframework.web.multipart.MaxUploadSizeExceededException.class)
     public ResponseEntity<Map<String, String>> handleMaxSizeException(org.springframework.web.multipart.MaxUploadSizeExceededException ex) {
         return ResponseEntity.status(HttpStatus.BAD_REQUEST)
@@ -58,5 +59,16 @@ public class GlobalExceptionHandler {
         log.error("Unhandled exception while processing request", ex);
         return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
                 .body(Map.of("message", ex.getMessage() != null ? ex.getMessage() : "Something went wrong. Please try again."));
+=======
+    @ExceptionHandler(Exception.class)
+    public ResponseEntity<Map<String, String>> handleGeneric(Exception ex) {
+        // This used to swallow the real exception with no trace at all -
+        // meaning a 500 was completely undebuggable from the server side too.
+        // Check your Spring Boot console/terminal output for this stack trace
+        // whenever the frontend shows "An unexpected error occurred."
+        log.error("Unhandled exception while processing request", ex);
+        return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
+                .body(Map.of("message", "Something went wrong. Please try again."));
+>>>>>>> master
     }
 }

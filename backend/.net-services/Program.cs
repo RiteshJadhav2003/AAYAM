@@ -96,9 +96,14 @@ builder.Services.AddCors(options =>
 
 builder.Services.AddControllers()
     .AddJsonOptions(options =>
+<<<<<<< HEAD
     {
         options.JsonSerializerOptions.Converters.Add(new System.Text.Json.Serialization.JsonStringEnumConverter());
     });
+=======
+        options.JsonSerializerOptions.Converters.Add(new System.Text.Json.Serialization.JsonStringEnumConverter()));
+
+>>>>>>> master
 // ---------- Swagger with a JWT "Authorize" button for manual testing ----------
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen(options =>
@@ -176,6 +181,7 @@ using (var scope = app.Services.CreateScope())
     }
 }
 
+<<<<<<< HEAD
 app.Use(async (context, next) =>
 {
     try
@@ -193,6 +199,8 @@ app.Use(async (context, next) =>
     }
 });
 
+=======
+>>>>>>> master
 if (app.Environment.IsDevelopment())
 {
     app.UseSwagger();

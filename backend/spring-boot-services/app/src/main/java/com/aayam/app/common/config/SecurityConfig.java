@@ -35,7 +35,12 @@ public class SecurityConfig {
 
     private static final String[] PUBLIC_GET_ENDPOINTS = {
             "/api/quizzes/aptitude", "/api/quizzes/aptitude/**",
+<<<<<<< HEAD
             "/api/quizzes/technical", "/api/quizzes/technical/**"
+=======
+            "/api/quizzes/technical", "/api/quizzes/technical/**",
+            "/api/quizzes/coding", "/api/quizzes/coding/**"
+>>>>>>> master
     };
 
     private static final String[] PUBLIC_ENDPOINTS = {
@@ -55,6 +60,7 @@ public class SecurityConfig {
             .authorizeHttpRequests(auth -> auth
                 .requestMatchers(PUBLIC_ENDPOINTS).permitAll()
                 .requestMatchers(HttpMethod.GET, PUBLIC_GET_ENDPOINTS).permitAll()
+<<<<<<< HEAD
                 // Technical quiz create/update/delete live under /api/quizzes/technical
                 // (not /api/admin/**, matching how technical.js was already written),
                 // so they need an explicit ADMIN-only rule of their own.
@@ -65,6 +71,14 @@ public class SecurityConfig {
                 .requestMatchers("/api/student/**").authenticated()
                 .requestMatchers("/api/assignments/files/**").authenticated()
                 .requestMatchers("/api/resume/**").authenticated()
+=======
+                // Technical & Coding quiz create/update/delete live under /api/quizzes/
+                .requestMatchers(HttpMethod.POST, "/api/quizzes/technical", "/api/quizzes/coding").hasRole("ADMIN")
+                .requestMatchers(HttpMethod.PUT, "/api/quizzes/technical", "/api/quizzes/technical/**", "/api/quizzes/coding", "/api/quizzes/coding/**").hasRole("ADMIN")
+                .requestMatchers(HttpMethod.DELETE, "/api/quizzes/technical/**", "/api/quizzes/coding/**").hasRole("ADMIN")
+                .requestMatchers("/api/admin/**").hasRole("ADMIN")
+                .requestMatchers("/api/student/**").authenticated()
+>>>>>>> master
                 .anyRequest().authenticated()
             )
             .addFilterBefore(jwtAuthenticationFilter, UsernamePasswordAuthenticationFilter.class);

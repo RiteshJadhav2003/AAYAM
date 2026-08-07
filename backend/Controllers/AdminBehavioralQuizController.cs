@@ -155,6 +155,7 @@ namespace AayamApi.Controllers
             if (!ModelState.IsValid)
                 return BadRequest(ModelState);
 
+<<<<<<< HEAD
             var quiz = await _context.BehavioralQuizzes
                 .Include(q => q.Questions)
                 .FirstOrDefaultAsync(q => q.Id == question.BehavioralQuizId);
@@ -168,6 +169,12 @@ namespace AayamApi.Controllers
                 return BadRequest(new { message = $"Limit Exceeded: This quiz is configured with a limit of {quiz.TotalQuestionsAllowed} question(s). You cannot add more questions." });
             }
 
+=======
+            var quizExists = await _context.BehavioralQuizzes.AnyAsync(q => q.Id == question.BehavioralQuizId);
+            if (!quizExists)
+                return BadRequest(new { message = "The target behavioral quiz does not exist." });
+
+>>>>>>> master
             // Prevent accidental double posts/duplicate question text inside the SAME quiz
             bool questionExistsInQuiz = await _context.BehavioralQuestions
                 .AnyAsync(q => q.BehavioralQuizId == question.BehavioralQuizId &&
@@ -242,6 +249,7 @@ namespace AayamApi.Controllers
         [HttpGet("global-users")]
         public async Task<IActionResult> GetGlobalUsers()
         {
+<<<<<<< HEAD
             var users = await _context.BehavioralQuizResponses
                 .Include(r => r.User)
                 .Where(r => r.User != null)
@@ -250,6 +258,22 @@ namespace AayamApi.Controllers
                 .Select(u => new { u.Id, u.Name, u.Email })
                 .ToListAsync();
 
+=======
+            var responses = await _context.BehavioralQuizResponses
+                .Include(r => r.User)
+                .ToListAsync();
+
+            var users = responses
+                .Select(r => new {
+                    Id = r.UserId,
+                    Name = r.User != null && !string.IsNullOrWhiteSpace(r.User.Name) ? r.User.Name : $"Candidate #{r.UserId}",
+                    Email = r.User != null && !string.IsNullOrWhiteSpace(r.User.Email) ? r.User.Email : $"candidate{r.UserId}@system.local"
+                })
+                .GroupBy(u => u.Id)
+                .Select(g => g.First())
+                .ToList();
+
+>>>>>>> master
             return Ok(users);
         }
 
@@ -257,6 +281,7 @@ namespace AayamApi.Controllers
         [HttpGet("global-history")]
         public async Task<IActionResult> GetGlobalHistory()
         {
+<<<<<<< HEAD
             var inProgressSessions = await _context.BehavioralQuizResponses
                 .Include(r => r.BehavioralQuiz)
                 .Where(r => r.Status == "InProgress")
@@ -276,6 +301,8 @@ namespace AayamApi.Controllers
                 await _context.SaveChangesAsync();
             }
 
+=======
+>>>>>>> master
             var globalHistory = await _context.BehavioralQuizResponses
                 .Include(r => r.BehavioralQuiz)
                 .Include(r => r.User)
@@ -283,8 +310,13 @@ namespace AayamApi.Controllers
                 .Select(r => new {
                     r.Id,
                     r.BehavioralQuizId,
+<<<<<<< HEAD
                     QuizTitle = r.BehavioralQuiz.Title,
                     StudentName = r.User.Name ?? r.User.Email,
+=======
+                    QuizTitle = r.BehavioralQuiz != null ? r.BehavioralQuiz.Title : "Behavioral Quiz",
+                    StudentName = r.User != null && !string.IsNullOrWhiteSpace(r.User.Name) ? r.User.Name : (r.User != null && !string.IsNullOrWhiteSpace(r.User.Email) ? r.User.Email : $"Candidate #{r.UserId}"),
+>>>>>>> master
                     r.StartedAt,
                     r.SubmittedAt,
                     r.Status

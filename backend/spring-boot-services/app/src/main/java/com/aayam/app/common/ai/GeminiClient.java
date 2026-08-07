@@ -60,7 +60,15 @@ public class GeminiClient {
             Map<String, Object> payload = Map.of(
                     "contents", List.of(Map.of(
                             "parts", List.of(Map.of("text", promptText))
+<<<<<<< HEAD
                     ))
+=======
+                    )),
+                    "generationConfig", Map.of(
+                            "temperature", 0.0,
+                            "responseMimeType", "application/json"
+                    )
+>>>>>>> master
             );
 
             HttpHeaders headers = new HttpHeaders();

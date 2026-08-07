@@ -1,4 +1,8 @@
+<<<<<<< HEAD
 using AayamApi.Data;
+=======
+﻿using AayamApi.Data;
+>>>>>>> master
 using AayamApi.Models;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
@@ -146,6 +150,7 @@ namespace AayamApi.Controllers
         [HttpGet("history")]
         public async Task<IActionResult> GetStudentHistory([FromQuery] int userId)
         {
+<<<<<<< HEAD
             var inProgressSessions = await _context.BehavioralQuizResponses
                 .Include(r => r.BehavioralQuiz)
                 .Where(r => r.UserId == userId && r.Status == "InProgress")
@@ -165,6 +170,8 @@ namespace AayamApi.Controllers
                 await _context.SaveChangesAsync();
             }
 
+=======
+>>>>>>> master
             var history = await _context.BehavioralQuizResponses
                 .Where(r => r.UserId == userId)
                 .Include(r => r.BehavioralQuiz)

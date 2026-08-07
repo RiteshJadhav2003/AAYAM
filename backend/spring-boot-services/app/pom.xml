@@ -19,7 +19,10 @@
 
     <properties>
         <java.version>17</java.version>
+<<<<<<< HEAD
         <lombok.version>1.18.42</lombok.version>
+=======
+>>>>>>> master
     </properties>
 
     <dependencies>
@@ -71,7 +74,10 @@
         <dependency>
             <groupId>org.projectlombok</groupId>
             <artifactId>lombok</artifactId>
+<<<<<<< HEAD
             <version>${lombok.version}</version>
+=======
+>>>>>>> master
             <optional>true</optional>
         </dependency>
 
@@ -82,6 +88,7 @@
             <version>2.5.0</version>
         </dependency>
 
+<<<<<<< HEAD
         <!-- Apache PDFBox for PDF text extraction -->
         <dependency>
             <groupId>org.apache.pdfbox</groupId>
@@ -96,6 +103,8 @@
             <version>5.2.5</version>
         </dependency>
 
+=======
+>>>>>>> master
         <!-- Testing Dependencies -->
         <dependency>
             <groupId>org.springframework.boot</groupId>
@@ -106,6 +115,7 @@
 
     <build>
         <plugins>
+<<<<<<< HEAD
             <!-- Explicitly enable Lombok's annotation processor (required on JDK 23+) -->
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
@@ -121,6 +131,8 @@
                 </configuration>
             </plugin>
 
+=======
+>>>>>>> master
             <plugin>
                 <groupId>org.springframework.boot</groupId>
                 <artifactId>spring-boot-maven-plugin</artifactId>

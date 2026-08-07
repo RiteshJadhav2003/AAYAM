@@ -63,6 +63,7 @@ export default function Register() {
   const strengthColor = ["#F43F5E", "#F43F5E", "#FBBF24", "#34E2C0", "#34E2C0"][score];
 
   const validateBaseForm = () => {
+<<<<<<< HEAD
     if (!form.name.trim() || form.name.trim().length < 2) {
       setError("Please enter your full name (at least 2 characters).");
       return false;
@@ -80,10 +81,19 @@ export default function Register() {
       setError("Password must be at least 6 characters.");
       return false;
     }
+=======
+>>>>>>> master
     if (form.password !== form.confirmPassword) {
       setError("Passwords don't match.");
       return false;
     }
+<<<<<<< HEAD
+=======
+    if (form.password.length < 6) {
+      setError("Password must be at least 6 characters.");
+      return false;
+    }
+>>>>>>> master
     if (!captchaToken) {
       setError("Please complete the CAPTCHA.");
       return false;

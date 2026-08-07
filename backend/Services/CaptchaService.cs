@@ -70,7 +70,15 @@ public class GoogleRecaptchaService : ICaptchaService
 
             var result = await httpResponse.Content.ReadFromJsonAsync<RecaptchaResponse>(cancellationToken: ct);
             if (result is null || !result.Success)
+<<<<<<< HEAD
                 return false;
+=======
+            {
+                var errors = result?.ErrorCodes != null ? string.Join(", ", result.ErrorCodes) : "none";
+                _logger.LogWarning("reCAPTCHA siteverify failed. Success: false. Error codes: {ErrorCodes}", errors);
+                return false;
+            }
+>>>>>>> master
 
             var version = _config["Captcha:Version"] ?? "v2";
             if (version.Equals("v3", StringComparison.OrdinalIgnoreCase))
