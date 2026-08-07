@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useRef } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { Mail, Lock, Eye, EyeOff, ArrowRight, Loader2 } from "lucide-react";
 import { useAuth } from "../../context/AuthContext";
@@ -13,6 +13,7 @@ export default function Login() {
   const [error, setError] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [captchaToken, setCaptchaToken] = useState(null);
+  const captchaRef = useRef(null);
   const { login } = useAuth();
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
@@ -26,7 +27,6 @@ export default function Login() {
     e.preventDefault();
     setError("");
 
-<<<<<<< HEAD
     const emailTrimmed = form.email.trim();
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     if (!emailTrimmed || !emailRegex.test(emailTrimmed)) {
@@ -38,9 +38,6 @@ export default function Login() {
       setError("Please enter your password.");
       return;
     }
-
-=======
->>>>>>> master
     if (!captchaToken) {
       setError("Please complete the CAPTCHA.");
       return;
@@ -51,6 +48,7 @@ export default function Login() {
       await login(form.email, form.password, captchaToken);
       navigate("/dashboard");
     } catch (err) {
+      captchaRef.current?.reset();
       if (!err.response) {
         setError(
           "Can't reach the server. Make sure your .NET API is running and VITE_API_URL in .env points to it."
@@ -123,7 +121,7 @@ export default function Login() {
           </Link>
         </div>
 
-        <Captcha onChange={setCaptchaToken} />
+        <Captcha ref={captchaRef} onChange={setCaptchaToken} />
 
         {error && (
           <p className="text-xs text-rose-300 bg-rose-500/10 border border-rose-500/20 px-3.5 py-2.5 rounded-lg">

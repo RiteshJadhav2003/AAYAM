@@ -95,4 +95,21 @@ public class TechnicalQuizController {
     public ResponseEntity<QuizHistoryItemDto> getReportDetails(@PathVariable Integer responseId) {
         return ResponseEntity.ok(quizService.getReportDetails(responseId));
     }
+
+    // ---------- Leaderboard functionality (Accessible to both Admin & User) ----------
+
+    @GetMapping("/api/quizzes/technical/leaderboard")
+    public ResponseEntity<List<QuizLeaderboardEntryDto>> getLeaderboard() {
+        return ResponseEntity.ok(quizService.getLeaderboard());
+    }
+
+    @GetMapping("/api/quizzes/technical/{id}/leaderboard")
+    public ResponseEntity<List<QuizLeaderboardEntryDto>> getLeaderboardByQuizId(@PathVariable Integer id) {
+        return ResponseEntity.ok(quizService.getLeaderboardByQuizId(id));
+    }
+
+    @GetMapping("/api/admin/technical-quizzes/leaderboard")
+    public ResponseEntity<List<QuizLeaderboardEntryDto>> getAdminLeaderboard() {
+        return ResponseEntity.ok(quizService.getLeaderboard());
+    }
 }

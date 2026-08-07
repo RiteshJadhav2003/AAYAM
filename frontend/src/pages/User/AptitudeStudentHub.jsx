@@ -1,12 +1,8 @@
-﻿import { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { aptitudeApi } from "../../api/aptitude";
 import { useAuth } from "../../context/AuthContext";
 import { Link } from "react-router-dom";
-<<<<<<< HEAD
 import { BrainCircuit, Calendar, FileText, Play, Eye, Loader2, CheckCircle2, XCircle, ArrowLeft, RotateCw } from "lucide-react";
-=======
-import { BrainCircuit, Calendar, FileText, Play, Eye, X, Loader2, CheckCircle2, XCircle } from "lucide-react";
->>>>>>> master
 
 export default function AptitudeStudentHub() {
     const { user } = useAuth();
@@ -66,20 +62,15 @@ export default function AptitudeStudentHub() {
     return (
         <div className="min-h-screen bg-[#09070F] text-white p-8 max-w-5xl mx-auto space-y-12">
 
-<<<<<<< HEAD
             <Link to="/technical-aptitude-hub" className="inline-flex items-center gap-1.5 text-xs text-violet-400 hover:underline">
                 <ArrowLeft size={12} /> Back to Technical Aptitude Hub
             </Link>
-
-=======
->>>>>>> master
             {/* SECTION A: AVAILABLE LIVE ASSESSMENTS */}
             <div>
                 <h2 className="font-display text-xl font-bold mb-4 flex items-center gap-2">
                     <BrainCircuit className="text-violet-400" size={18} /> Active Aptitude Assessment Modules
                 </h2>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-<<<<<<< HEAD
                     {quizzes.map(q => {
                         const inProgressAttempt = history.find(h => h.quizId === q.id && h.status === "InProgress");
                         return (
@@ -100,20 +91,6 @@ export default function AptitudeStudentHub() {
                             </div>
                         );
                     })}
-=======
-                    {quizzes.map(q => (
-                        <div key={q.id} className="p-5 border border-white/5 bg-white/[0.01] rounded-2xl flex items-center justify-between gap-4">
-                            <div>
-                                <h3 className="font-semibold text-sm">{q.title}</h3>
-                                <p className="text-xs text-white/40 mt-1 line-clamp-1">{q.description}</p>
-                                <span className="inline-block mt-3 text-[10px] bg-white/5 px-2.5 py-1 rounded-md text-white/60">{q.durationInMinutes} Minutes Limit</span>
-                            </div>
-                            <Link to={`/aptitude/quizzes/${q.id}/take`} className="flex items-center gap-1.5 text-xs font-semibold bg-violet-600 hover:bg-violet-500 px-4 py-2.5 rounded-xl transition-all shrink-0">
-                                <Play size={12} fill="currentColor" /> Launch Test
-                            </Link>
-                        </div>
-                    ))}
->>>>>>> master
                 </div>
             </div>
 
@@ -150,14 +127,11 @@ export default function AptitudeStudentHub() {
                                                 <Eye size={12} /> View Intelligence Report
                                             </button>
                                         )}
-<<<<<<< HEAD
                                         {row.status === "InProgress" && (
                                             <Link to={`/aptitude/quizzes/${row.quizId}/take`} className="inline-flex items-center gap-1.5 bg-amber-500/10 hover:bg-amber-500/20 border border-amber-500/20 px-3 py-1.5 rounded-lg transition-all font-medium text-amber-400">
                                                 <RotateCw size={12} /> Resume Test
                                             </Link>
                                         )}
-=======
->>>>>>> master
                                     </div>
                                 </div>
                             ))}
@@ -168,17 +142,10 @@ export default function AptitudeStudentHub() {
 
             {/* BEAUTIFUL REPORT VIEWER ACCORDION OVERLAY CANVAS MODAL CONTAINER */}
             {selectedReport && (
-<<<<<<< HEAD
                 <div className="fixed inset-0 bg-black/50 backdrop-blur-xl flex items-center justify-end z-50 animate-fadeIn" onClick={() => setSelectedReport(null)}>
                     <div className="w-full max-w-2xl h-screen bg-[#0A0810] border-l border-white/10 p-8 shadow-2xl flex flex-col justify-between overflow-y-auto relative animate-slideLeft" onClick={(e) => e.stopPropagation()}>
                         <button onClick={() => setSelectedReport(null)} className="absolute top-6 right-6 flex items-center gap-1.5 px-3 py-2 text-xs font-medium text-white/60 hover:text-white border border-white/5 hover:border-white/10 rounded-xl bg-white/[0.02] transition-colors">
                             <ArrowLeft size={14} /> Back
-=======
-                <div className="fixed inset-0 bg-black/80 backdrop-blur-md flex items-center justify-end z-50 animate-fadeIn">
-                    <div className="w-full max-w-2xl h-screen bg-[#0A0810] border-l border-white/10 p-8 shadow-2xl flex flex-col justify-between overflow-y-auto relative animate-slideLeft">
-                        <button onClick={() => setSelectedReport(null)} className="absolute top-6 right-6 p-2 text-white/40 hover:text-white border border-white/5 hover:border-white/10 rounded-xl bg-white/[0.02] transition-colors">
-                            <X size={16} />
->>>>>>> master
                         </button>
 
                         <div className="space-y-6">

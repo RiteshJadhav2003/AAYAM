@@ -2,7 +2,7 @@ import React, { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { codingApi } from "../../api/coding";
 import { useAuth } from "../../context/AuthContext";
-import { Code, Clock, HelpCircle, ArrowRight, History, ArrowLeft, Loader2, Sparkles } from "lucide-react";
+import { Code, Clock, HelpCircle, ArrowRight, History, ArrowLeft, Loader2, Sparkles, Trophy } from "lucide-react";
 
 export default function CodingQuizList() {
     const [contests, setContests] = useState([]);
@@ -47,12 +47,20 @@ export default function CodingQuizList() {
                     </p>
                 </div>
 
-                <Link
-                    to="/coding/history"
-                    className="flex items-center gap-2 text-xs font-semibold bg-[#110E1B] hover:bg-white/10 text-white border border-white/10 px-4 py-2.5 rounded-xl transition-all"
-                >
-                    <History size={14} className="text-emerald-400" /> Assessment History
-                </Link>
+                <div className="flex items-center gap-3">
+                    <Link
+                        to="/admin/assignments/leaderboard?category=coding"
+                        className="flex items-center gap-2 text-xs font-semibold bg-amber-500/10 hover:bg-amber-500/20 text-amber-300 border border-amber-500/30 px-4 py-2.5 rounded-xl transition-all"
+                    >
+                        <Trophy size={14} className="text-amber-400" /> Leaderboard
+                    </Link>
+                    <Link
+                        to="/coding/history"
+                        className="flex items-center gap-2 text-xs font-semibold bg-[#110E1B] hover:bg-white/10 text-white border border-white/10 px-4 py-2.5 rounded-xl transition-all"
+                    >
+                        <History size={14} className="text-emerald-400" /> Assessment History
+                    </Link>
+                </div>
             </div>
 
             {loading ? (
@@ -99,10 +107,16 @@ export default function CodingQuizList() {
                                 </div>
                             </div>
 
-                            <div className="mt-6 pt-4 border-t border-white/5">
+                            <div className="mt-6 pt-4 border-t border-white/5 flex items-center gap-2">
+                                <Link
+                                    to={`/admin/assignments/leaderboard?category=coding&quizId=${c.id}`}
+                                    className="flex items-center gap-1.5 font-medium text-xs bg-white/5 hover:bg-white/10 border border-white/10 text-amber-300 hover:text-amber-200 px-3.5 py-3 rounded-xl transition-all"
+                                >
+                                    <Trophy size={13} className="text-amber-400" /> Leaderboard
+                                </Link>
                                 <button
                                     onClick={() => handleStartContest(c.id)}
-                                    className="w-full flex items-center justify-center gap-2 font-semibold text-xs bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 py-3 rounded-xl transition-all text-white shadow-lg shadow-emerald-900/30"
+                                    className="flex-1 flex items-center justify-center gap-2 font-semibold text-xs bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 py-3 rounded-xl transition-all text-white shadow-lg shadow-emerald-900/30"
                                 >
                                     Start Assessment <ArrowRight size={14} />
                                 </button>

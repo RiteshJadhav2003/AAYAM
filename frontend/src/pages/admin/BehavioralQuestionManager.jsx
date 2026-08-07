@@ -1,8 +1,4 @@
-<<<<<<< HEAD
 import { useEffect, useState } from "react";
-=======
-﻿import { useEffect, useState } from "react";
->>>>>>> master
 import { useParams, Link } from "react-router-dom";
 import { behavioralApi } from "../../api/behavioral";
 import { Plus, Trash2, Edit3, ArrowLeft, Loader2, AlertCircle, Sparkles } from "lucide-react";
@@ -74,14 +70,10 @@ export default function BehavioralQuestionsManager() {
     };
 
     const handleOpenCreate = () => {
-<<<<<<< HEAD
         if (quiz?.totalQuestionsAllowed > 0 && questions.length >= quiz.totalQuestionsAllowed) {
             alert(`Limit Exceeded: This quiz is configured with a limit of ${quiz.totalQuestionsAllowed} question(s). You cannot add more questions.`);
             return;
         }
-
-=======
->>>>>>> master
         setIsEditMode(false);
         setEditingQuestionId(null);
         setQuestionText("");
@@ -163,7 +155,6 @@ export default function BehavioralQuestionsManager() {
                         <ArrowLeft size={12} /> Back to Management Matrix
                     </Link>
                     <h2 className="font-display text-2xl font-bold tracking-tight">{quiz?.title || "Loading Module..."}</h2>
-<<<<<<< HEAD
                     <div className="flex items-center gap-3 mt-1">
                         <p className="text-xs text-white/40 max-w-xl">{quiz?.description}</p>
                         {quiz?.totalQuestionsAllowed > 0 && (
@@ -186,11 +177,6 @@ export default function BehavioralQuestionsManager() {
                             : "bg-gradient-to-r from-violet-500 to-violet-700 hover:from-violet-400 hover:to-violet-600 text-white"
                     }`}
                 >
-=======
-                    <p className="text-xs text-white/40 mt-1 max-w-xl">{quiz?.description}</p>
-                </div>
-                <button onClick={handleOpenCreate} className="flex items-center gap-2 text-xs font-semibold bg-gradient-to-r from-violet-500 to-violet-700 hover:from-violet-400 hover:to-violet-600 px-4 py-2.5 rounded-xl transition-all shadow-glow">
->>>>>>> master
                     <Plus size={14} /> Add Psychometric Question
                 </button>
             </div>

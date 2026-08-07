@@ -57,5 +57,14 @@ public class AppDbContext : IdentityDbContext<ApplicationUser, ApplicationRole, 
                   .HasForeignKey(r => r.UserId)
                   .OnDelete(DeleteBehavior.Cascade);
         });
+
+        // --- OTP verification ---
+        modelBuilder.Entity<OtpVerification>(entity =>
+        {
+            // Fast lookup of "the latest OTP for this email + purpose"
+            // without a full table scan.
+            entity.HasIndex(o => new { o.Email, o.Purpose });
+            entity.Property(o => o.Purpose).HasConversion<string>().HasMaxLength(20);
+        });
     }
 }

@@ -274,14 +274,6 @@ public class TechnicalQuizService {
     public List<GlobalUserActivityDto> getGlobalUsers() {
         List<Integer> userIds = responseRepository.findAll().stream()
                 .map(TechnicalQuizResponse::getUserId)
-<<<<<<< HEAD
-                .distinct()
-                .collect(Collectors.toList());
-
-        return appUserRepository.findAllById(userIds).stream()
-                .map(u -> GlobalUserActivityDto.builder().id(u.getId()).name(u.getName()).email(u.getEmail()).build())
-                .collect(Collectors.toList());
-=======
                 .filter(Objects::nonNull)
                 .distinct()
                 .collect(Collectors.toList());
@@ -301,7 +293,89 @@ public class TechnicalQuizService {
             }
         }
         return result;
->>>>>>> master
+    }
+
+    // ---------- Leaderboard functionality (Best score considered) ----------
+
+    public List<QuizLeaderboardEntryDto> getLeaderboard() {
+        return getLeaderboardByQuizId(null);
+    }
+
+    public List<QuizLeaderboardEntryDto> getLeaderboardByQuizId(Integer quizId) {
+        List<TechnicalQuizResponse> responses = responseRepository.findAll().stream()
+                .filter(r -> STATUS_SUBMITTED.equalsIgnoreCase(r.getStatus()))
+                .filter(r -> quizId == null || quizId.equals(r.getTechnicalQuizId()))
+                .collect(Collectors.toList());
+
+        // Group responses by userId to find each user's BEST attempt score
+        Map<Integer, List<TechnicalQuizResponse>> userResponsesMap = responses.stream()
+                .collect(Collectors.groupingBy(TechnicalQuizResponse::getUserId));
+
+        List<QuizLeaderboardEntryDto> leaderboardEntries = new ArrayList<>();
+
+        for (Map.Entry<Integer, List<TechnicalQuizResponse>> entry : userResponsesMap.entrySet()) {
+            Integer userId = entry.getKey();
+            List<TechnicalQuizResponse> userAttempts = entry.getValue();
+
+            TechnicalQuizResponse bestAttempt = null;
+            QuizEvaluationResultDto bestEval = null;
+            double maxScore = -1.0;
+
+            for (TechnicalQuizResponse resp : userAttempts) {
+                QuizEvaluationResultDto eval = null;
+                try {
+                    if (resp.getGeminiAnalysis() != null) {
+                        eval = objectMapper.readValue(resp.getGeminiAnalysis(), QuizEvaluationResultDto.class);
+                    }
+                } catch (Exception ignored) {}
+
+                double score = (eval != null && eval.getScorePercentage() != null) ? eval.getScorePercentage() : 0.0;
+                if (score > maxScore || bestAttempt == null) {
+                    maxScore = score;
+                    bestAttempt = resp;
+                    bestEval = eval;
+                }
+            }
+
+            if (bestAttempt != null) {
+                AppUser user = appUserRepository.findById(userId).orElse(null);
+                String name = (user != null && user.getName() != null && !user.getName().isBlank())
+                        ? user.getName() : "Candidate #" + userId;
+                String email = (user != null && user.getEmail() != null) ? user.getEmail() : "";
+
+                leaderboardEntries.add(QuizLeaderboardEntryDto.builder()
+                        .userId(userId)
+                        .userName(name)
+                        .userEmail(email)
+                        .bestScorePercentage(maxScore >= 0 ? maxScore : 0.0)
+                        .correctCount(bestEval != null ? bestEval.getCorrectCount() : 0)
+                        .totalQuestions(bestEval != null ? bestEval.getTotalQuestions() : 0)
+                        .testsAttempted(userAttempts.size())
+                        .category("Technical")
+                        .lastSubmittedAt(bestAttempt.getSubmittedAt() != null ? bestAttempt.getSubmittedAt() : bestAttempt.getStartedAt())
+                        .build());
+            }
+        }
+
+        // Sort descending by best score percentage
+        leaderboardEntries.sort((a, b) -> {
+            int scoreComp = Double.compare(
+                    b.getBestScorePercentage() != null ? b.getBestScorePercentage() : 0.0,
+                    a.getBestScorePercentage() != null ? a.getBestScorePercentage() : 0.0
+            );
+            if (scoreComp != 0) return scoreComp;
+            if (b.getLastSubmittedAt() != null && a.getLastSubmittedAt() != null) {
+                return b.getLastSubmittedAt().compareTo(a.getLastSubmittedAt());
+            }
+            return 0;
+        });
+
+        int rank = 1;
+        for (QuizLeaderboardEntryDto item : leaderboardEntries) {
+            item.setRank(rank++);
+        }
+
+        return leaderboardEntries;
     }
 
     private QuizSessionDto toSessionDto(TechnicalQuizResponse session) {
@@ -317,23 +391,16 @@ public class TechnicalQuizService {
     private QuizHistoryItemDto toHistoryItemDto(TechnicalQuizResponse response) {
         TechnicalQuiz quiz = quizRepository.findById(response.getTechnicalQuizId()).orElse(null);
         AppUser user = appUserRepository.findById(response.getUserId()).orElse(null);
-<<<<<<< HEAD
-=======
         String name = (user != null && user.getName() != null && !user.getName().isBlank())
                 ? user.getName() : "Candidate #" + response.getUserId();
 
->>>>>>> master
         return QuizHistoryItemDto.builder()
                 .id(response.getId())
                 .quizId(response.getTechnicalQuizId())
                 .quizTitle(quiz != null ? quiz.getTitle() : "Unknown quiz")
                 .imageUrl(quiz != null ? quiz.getImageUrl() : null)
                 .userId(response.getUserId())
-<<<<<<< HEAD
-                .studentName(user != null ? user.getName() : "Unknown student")
-=======
                 .studentName(name)
->>>>>>> master
                 .startedAt(response.getStartedAt())
                 .submittedAt(response.getSubmittedAt())
                 .status(response.getStatus())

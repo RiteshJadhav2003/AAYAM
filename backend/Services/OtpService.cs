@@ -79,6 +79,8 @@ public class OtpService : IOtpService
         _db.OtpVerifications.Add(record);
         await _db.SaveChangesAsync(ct);
 
+        _logger.LogInformation("Generated OTP for {Email} ({Purpose}): {Otp}", normalizedEmail, purpose, otp);
+
         var subject = purpose == OtpPurpose.Register
             ? "Verify your email - AAYAM"
             : "Reset your password - AAYAM";

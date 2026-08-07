@@ -30,5 +30,6 @@ export const aptitudeApi = {
     getStudentHistory: (userId) => axios.get(`/student/aptitude-quizzes/history?userId=${userId}`),
     getReportDetails: (responseId) => axios.get(`/student/aptitude-quizzes/report/${responseId}`),
     getGlobalUsers: () => axios.get("/admin/aptitude-quizzes/global-users"),
-    getGlobalHistory: () => axios.get("/admin/aptitude-quizzes/global-history")
+    getGlobalHistory: () => axios.get("/admin/aptitude-quizzes/global-history"),
+    getLeaderboard: (quizId) => axios.get(quizId ? `/quizzes/aptitude/${quizId}/leaderboard` : "/quizzes/aptitude/leaderboard")
 };

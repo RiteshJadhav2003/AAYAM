@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useRef } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { Mail, Lock, ShieldCheck, ArrowRight, Loader2, ArrowLeft } from "lucide-react";
 import { useAuth } from "../../context/AuthContext";
@@ -24,6 +24,7 @@ export default function ForgotPassword() {
   const [newPassword, setNewPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
   const [captchaToken, setCaptchaToken] = useState(null);
+  const captchaRef = useRef(null);
   const [error, setError] = useState("");
   const [info, setInfo] = useState("");
   const [submitting, setSubmitting] = useState(false);
@@ -43,6 +44,7 @@ export default function ForgotPassword() {
       setInfo(data?.message || "If an account exists for that email, a verification code has been sent.");
       setStep(2);
     } catch (err) {
+      captchaRef.current?.reset();
       setError(friendlyError(err, "Something went wrong. Please try again."));
     } finally {
       setSubmitting(false);
@@ -119,7 +121,7 @@ export default function ForgotPassword() {
             autoComplete="email"
           />
 
-          <Captcha onChange={setCaptchaToken} />
+          <Captcha ref={captchaRef} onChange={setCaptchaToken} />
 
           {error && (
             <p className="text-xs text-rose-300 bg-rose-500/10 border border-rose-500/20 px-3.5 py-2.5 rounded-lg">

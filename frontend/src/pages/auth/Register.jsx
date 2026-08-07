@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useRef } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import {
   User,
@@ -45,6 +45,7 @@ export default function Register() {
   const [error, setError] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [captchaToken, setCaptchaToken] = useState(null);
+  const captchaRef = useRef(null);
 
   // Two-step email verification (real mailbox check happens server-side
   // the moment we call sendOtp - a fake/undeliverable email never gets
@@ -63,7 +64,6 @@ export default function Register() {
   const strengthColor = ["#F43F5E", "#F43F5E", "#FBBF24", "#34E2C0", "#34E2C0"][score];
 
   const validateBaseForm = () => {
-<<<<<<< HEAD
     if (!form.name.trim() || form.name.trim().length < 2) {
       setError("Please enter your full name (at least 2 characters).");
       return false;
@@ -81,19 +81,11 @@ export default function Register() {
       setError("Password must be at least 6 characters.");
       return false;
     }
-=======
->>>>>>> master
     if (form.password !== form.confirmPassword) {
       setError("Passwords don't match.");
       return false;
     }
-<<<<<<< HEAD
-=======
-    if (form.password.length < 6) {
-      setError("Password must be at least 6 characters.");
-      return false;
-    }
->>>>>>> master
+
     if (!captchaToken) {
       setError("Please complete the CAPTCHA.");
       return false;
@@ -116,6 +108,7 @@ export default function Register() {
       setOtpStep(true);
       setOtpInfo(data?.message || "A verification code has been sent to your email.");
     } catch (err) {
+      captchaRef.current?.reset();
       setError(friendlyError(err, "Couldn't send a verification code. Please try again."));
     } finally {
       setSendingOtp(false);
@@ -240,7 +233,7 @@ export default function Register() {
             autoComplete="new-password"
           />
 
-          <Captcha onChange={setCaptchaToken} />
+          <Captcha ref={captchaRef} onChange={setCaptchaToken} />
 
           {error && (
             <p className="text-xs text-rose-300 bg-rose-500/10 border border-rose-500/20 px-3.5 py-2.5 rounded-lg">

@@ -1,8 +1,4 @@
-<<<<<<< HEAD
 using AayamApi.Data;
-=======
-﻿using AayamApi.Data;
->>>>>>> master
 using AayamApi.Models;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
@@ -10,7 +6,7 @@ using Microsoft.EntityFrameworkCore;
 namespace AayamApi.Controllers
 {
     [ApiController]
-    
+
     [Route("api/admin/behavioral-quizzes")]
     public class AdminBehavioralQuizController : ControllerBase
     {

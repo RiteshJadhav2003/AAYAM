@@ -1,49 +1,97 @@
-E:\CDAC_Lab_Assignments_Throry\Final Project\AAYAM_Full_prj_updated\AAYAM_Full_Fixed (7)\AAYAM_Full\backend\spring-boot-services\app\src\main\java\com\aayam\app\common\security\RestAuthEntryPoints.java
-E:\CDAC_Lab_Assignments_Throry\Final Project\AAYAM_Full_prj_updated\AAYAM_Full_Fixed (7)\AAYAM_Full\backend\spring-boot-services\app\src\main\java\com\aayam\app\quiz\dto\TechnicalQuestionDto.java
-E:\CDAC_Lab_Assignments_Throry\Final Project\AAYAM_Full_prj_updated\AAYAM_Full_Fixed (7)\AAYAM_Full\backend\spring-boot-services\app\src\main\java\com\aayam\app\quiz\repository\TechnicalQuizResponseRepository.java
-E:\CDAC_Lab_Assignments_Throry\Final Project\AAYAM_Full_prj_updated\AAYAM_Full_Fixed (7)\AAYAM_Full\backend\spring-boot-services\app\src\main\java\com\aayam\app\quiz\dao\AptitudeQuizDao.java
-E:\CDAC_Lab_Assignments_Throry\Final Project\AAYAM_Full_prj_updated\AAYAM_Full_Fixed (7)\AAYAM_Full\backend\spring-boot-services\app\src\main\java\com\aayam\app\quiz\repository\AptitudeQuizRepository.java
-E:\CDAC_Lab_Assignments_Throry\Final Project\AAYAM_Full_prj_updated\AAYAM_Full_Fixed (7)\AAYAM_Full\backend\spring-boot-services\app\src\main\java\com\aayam\app\common\exception\BadRequestException.java
-E:\CDAC_Lab_Assignments_Throry\Final Project\AAYAM_Full_prj_updated\AAYAM_Full_Fixed (7)\AAYAM_Full\backend\spring-boot-services\app\src\main\java\com\aayam\app\quiz\entity\TechnicalQuiz.java
-E:\CDAC_Lab_Assignments_Throry\Final Project\AAYAM_Full_prj_updated\AAYAM_Full_Fixed (7)\AAYAM_Full\backend\spring-boot-services\app\src\main\java\com\aayam\app\quiz\dao\AptitudeQuizDaoImpl.java
-E:\CDAC_Lab_Assignments_Throry\Final Project\AAYAM_Full_prj_updated\AAYAM_Full_Fixed (7)\AAYAM_Full\backend\spring-boot-services\app\src\main\java\com\aayam\app\quiz\dto\AptitudeQuestionDto.java
-E:\CDAC_Lab_Assignments_Throry\Final Project\AAYAM_Full_prj_updated\AAYAM_Full_Fixed (7)\AAYAM_Full\backend\spring-boot-services\app\src\main\java\com\aayam\app\quiz\repository\AptitudeQuizResponseRepository.java
-E:\CDAC_Lab_Assignments_Throry\Final Project\AAYAM_Full_prj_updated\AAYAM_Full_Fixed (7)\AAYAM_Full\backend\spring-boot-services\app\src\main\java\com\aayam\app\quiz\entity\AptitudeQuestion.java
-E:\CDAC_Lab_Assignments_Throry\Final Project\AAYAM_Full_prj_updated\AAYAM_Full_Fixed (7)\AAYAM_Full\backend\spring-boot-services\app\src\main\java\com\aayam\app\quiz\entity\AptitudeQuiz.java
-E:\CDAC_Lab_Assignments_Throry\Final Project\AAYAM_Full_prj_updated\AAYAM_Full_Fixed (7)\AAYAM_Full\backend\spring-boot-services\app\src\main\java\com\aayam\app\quiz\entity\TechnicalQuizResponse.java
-E:\CDAC_Lab_Assignments_Throry\Final Project\AAYAM_Full_prj_updated\AAYAM_Full_Fixed (7)\AAYAM_Full\backend\spring-boot-services\app\src\main\java\com\aayam\app\common\config\SecurityConfig.java
-E:\CDAC_Lab_Assignments_Throry\Final Project\AAYAM_Full_prj_updated\AAYAM_Full_Fixed (7)\AAYAM_Full\backend\spring-boot-services\app\src\main\java\com\aayam\app\quiz\controller\AptitudeQuizController.java
-E:\CDAC_Lab_Assignments_Throry\Final Project\AAYAM_Full_prj_updated\AAYAM_Full_Fixed (7)\AAYAM_Full\backend\spring-boot-services\app\src\main\java\com\aayam\app\quiz\entity\TechnicalQuestion.java
-E:\CDAC_Lab_Assignments_Throry\Final Project\AAYAM_Full_prj_updated\AAYAM_Full_Fixed (7)\AAYAM_Full\backend\spring-boot-services\app\src\main\java\com\aayam\app\quiz\dto\QuizAdminDto.java
-E:\CDAC_Lab_Assignments_Throry\Final Project\AAYAM_Full_prj_updated\AAYAM_Full_Fixed (7)\AAYAM_Full\backend\spring-boot-services\app\src\main\java\com\aayam\app\quiz\dto\TechnicalQuestionResponseDto.java
-E:\CDAC_Lab_Assignments_Throry\Final Project\AAYAM_Full_prj_updated\AAYAM_Full_Fixed (7)\AAYAM_Full\backend\spring-boot-services\app\src\main\java\com\aayam\app\quiz\service\AptitudeQuizService.java
-E:\CDAC_Lab_Assignments_Throry\Final Project\AAYAM_Full_prj_updated\AAYAM_Full_Fixed (7)\AAYAM_Full\backend\spring-boot-services\app\src\main\java\com\aayam\app\AppApplication.java
-E:\CDAC_Lab_Assignments_Throry\Final Project\AAYAM_Full_prj_updated\AAYAM_Full_Fixed (7)\AAYAM_Full\backend\spring-boot-services\app\src\main\java\com\aayam\app\quiz\service\TechnicalQuestionService.java
-E:\CDAC_Lab_Assignments_Throry\Final Project\AAYAM_Full_prj_updated\AAYAM_Full_Fixed (7)\AAYAM_Full\backend\spring-boot-services\app\src\main\java\com\aayam\app\quiz\service\TechnicalQuizService.java
-E:\CDAC_Lab_Assignments_Throry\Final Project\AAYAM_Full_prj_updated\AAYAM_Full_Fixed (7)\AAYAM_Full\backend\spring-boot-services\app\src\main\java\com\aayam\app\quiz\dao\TechnicalQuizDaoImpl.java
-E:\CDAC_Lab_Assignments_Throry\Final Project\AAYAM_Full_prj_updated\AAYAM_Full_Fixed (7)\AAYAM_Full\backend\spring-boot-services\app\src\main\java\com\aayam\app\quiz\controller\TechnicalQuizController.java
-E:\CDAC_Lab_Assignments_Throry\Final Project\AAYAM_Full_prj_updated\AAYAM_Full_Fixed (7)\AAYAM_Full\backend\spring-boot-services\app\src\main\java\com\aayam\app\quiz\dto\QuizSubmissionDto.java
-E:\CDAC_Lab_Assignments_Throry\Final Project\AAYAM_Full_prj_updated\AAYAM_Full_Fixed (7)\AAYAM_Full\backend\spring-boot-services\app\src\main\java\com\aayam\app\common\identity\UserRoleLookupRepository.java
-E:\CDAC_Lab_Assignments_Throry\Final Project\AAYAM_Full_prj_updated\AAYAM_Full_Fixed (7)\AAYAM_Full\backend\spring-boot-services\app\src\main\java\com\aayam\app\quiz\controller\TechnicalQuestionController.java
-E:\CDAC_Lab_Assignments_Throry\Final Project\AAYAM_Full_prj_updated\AAYAM_Full_Fixed (7)\AAYAM_Full\backend\spring-boot-services\app\src\main\java\com\aayam\app\common\util\JwtUtil.java
-E:\CDAC_Lab_Assignments_Throry\Final Project\AAYAM_Full_prj_updated\AAYAM_Full_Fixed (7)\AAYAM_Full\backend\spring-boot-services\app\src\main\java\com\aayam\app\common\ai\GeminiClient.java
-E:\CDAC_Lab_Assignments_Throry\Final Project\AAYAM_Full_prj_updated\AAYAM_Full_Fixed (7)\AAYAM_Full\backend\spring-boot-services\app\src\main\java\com\aayam\app\quiz\service\AptitudeQuestionService.java
-E:\CDAC_Lab_Assignments_Throry\Final Project\AAYAM_Full_prj_updated\AAYAM_Full_Fixed (7)\AAYAM_Full\backend\spring-boot-services\app\src\main\java\com\aayam\app\quiz\repository\TechnicalQuizRepository.java
-E:\CDAC_Lab_Assignments_Throry\Final Project\AAYAM_Full_prj_updated\AAYAM_Full_Fixed (7)\AAYAM_Full\backend\spring-boot-services\app\src\main\java\com\aayam\app\common\security\JwtAuthenticationFilter.java
-E:\CDAC_Lab_Assignments_Throry\Final Project\AAYAM_Full_prj_updated\AAYAM_Full_Fixed (7)\AAYAM_Full\backend\spring-boot-services\app\src\main\java\com\aayam\app\quiz\dto\QuizEvaluationResultDto.java
-E:\CDAC_Lab_Assignments_Throry\Final Project\AAYAM_Full_prj_updated\AAYAM_Full_Fixed (7)\AAYAM_Full\backend\spring-boot-services\app\src\main\java\com\aayam\app\quiz\dto\QuizHistoryItemDto.java
-E:\CDAC_Lab_Assignments_Throry\Final Project\AAYAM_Full_prj_updated\AAYAM_Full_Fixed (7)\AAYAM_Full\backend\spring-boot-services\app\src\main\java\com\aayam\app\quiz\dto\AnswerEvaluationDto.java
-E:\CDAC_Lab_Assignments_Throry\Final Project\AAYAM_Full_prj_updated\AAYAM_Full_Fixed (7)\AAYAM_Full\backend\spring-boot-services\app\src\main\java\com\aayam\app\common\config\OpenApiConfig.java
-E:\CDAC_Lab_Assignments_Throry\Final Project\AAYAM_Full_prj_updated\AAYAM_Full_Fixed (7)\AAYAM_Full\backend\spring-boot-services\app\src\main\java\com\aayam\app\quiz\controller\AdminQuestionController.java
-E:\CDAC_Lab_Assignments_Throry\Final Project\AAYAM_Full_prj_updated\AAYAM_Full_Fixed (7)\AAYAM_Full\backend\spring-boot-services\app\src\main\java\com\aayam\app\quiz\repository\AptitudeQuestionRepository.java
-E:\CDAC_Lab_Assignments_Throry\Final Project\AAYAM_Full_prj_updated\AAYAM_Full_Fixed (7)\AAYAM_Full\backend\spring-boot-services\app\src\main\java\com\aayam\app\common\exception\GlobalExceptionHandler.java
-E:\CDAC_Lab_Assignments_Throry\Final Project\AAYAM_Full_prj_updated\AAYAM_Full_Fixed (7)\AAYAM_Full\backend\spring-boot-services\app\src\main\java\com\aayam\app\quiz\dto\StartSessionResponseDto.java
-E:\CDAC_Lab_Assignments_Throry\Final Project\AAYAM_Full_prj_updated\AAYAM_Full_Fixed (7)\AAYAM_Full\backend\spring-boot-services\app\src\main\java\com\aayam\app\quiz\dto\QuizSessionDto.java
-E:\CDAC_Lab_Assignments_Throry\Final Project\AAYAM_Full_prj_updated\AAYAM_Full_Fixed (7)\AAYAM_Full\backend\spring-boot-services\app\src\main\java\com\aayam\app\quiz\dao\TechnicalQuizDao.java
-E:\CDAC_Lab_Assignments_Throry\Final Project\AAYAM_Full_prj_updated\AAYAM_Full_Fixed (7)\AAYAM_Full\backend\spring-boot-services\app\src\main\java\com\aayam\app\quiz\dto\QuizResponseDto.java
-E:\CDAC_Lab_Assignments_Throry\Final Project\AAYAM_Full_prj_updated\AAYAM_Full_Fixed (7)\AAYAM_Full\backend\spring-boot-services\app\src\main\java\com\aayam\app\common\exception\NotFoundException.java
-E:\CDAC_Lab_Assignments_Throry\Final Project\AAYAM_Full_prj_updated\AAYAM_Full_Fixed (7)\AAYAM_Full\backend\spring-boot-services\app\src\main\java\com\aayam\app\common\identity\AppUser.java
-E:\CDAC_Lab_Assignments_Throry\Final Project\AAYAM_Full_prj_updated\AAYAM_Full_Fixed (7)\AAYAM_Full\backend\spring-boot-services\app\src\main\java\com\aayam\app\quiz\dto\GlobalUserActivityDto.java
-E:\CDAC_Lab_Assignments_Throry\Final Project\AAYAM_Full_prj_updated\AAYAM_Full_Fixed (7)\AAYAM_Full\backend\spring-boot-services\app\src\main\java\com\aayam\app\quiz\repository\TechnicalQuestionRepository.java
-E:\CDAC_Lab_Assignments_Throry\Final Project\AAYAM_Full_prj_updated\AAYAM_Full_Fixed (7)\AAYAM_Full\backend\spring-boot-services\app\src\main\java\com\aayam\app\common\identity\AppUserRepository.java
-E:\CDAC_Lab_Assignments_Throry\Final Project\AAYAM_Full_prj_updated\AAYAM_Full_Fixed (7)\AAYAM_Full\backend\spring-boot-services\app\src\main\java\com\aayam\app\quiz\entity\AptitudeQuizResponse.java
+D:\majorprojectaugust\backend\spring-boot-services\app\src\main\java\com\aayam\app\AppApplication.java
+D:\majorprojectaugust\backend\spring-boot-services\app\src\main\java\com\aayam\app\assignment\controller\AdminAssignmentController.java
+D:\majorprojectaugust\backend\spring-boot-services\app\src\main\java\com\aayam\app\assignment\controller\AssignmentFileController.java
+D:\majorprojectaugust\backend\spring-boot-services\app\src\main\java\com\aayam\app\assignment\controller\StudentAssignmentController.java
+D:\majorprojectaugust\backend\spring-boot-services\app\src\main\java\com\aayam\app\assignment\dto\AdminReportResponse.java
+D:\majorprojectaugust\backend\spring-boot-services\app\src\main\java\com\aayam\app\assignment\dto\AssignmentCreateRequest.java
+D:\majorprojectaugust\backend\spring-boot-services\app\src\main\java\com\aayam\app\assignment\dto\AssignmentResponse.java
+D:\majorprojectaugust\backend\spring-boot-services\app\src\main\java\com\aayam\app\assignment\dto\AssignmentUpdateRequest.java
+D:\majorprojectaugust\backend\spring-boot-services\app\src\main\java\com\aayam\app\assignment\dto\EvaluationRequest.java
+D:\majorprojectaugust\backend\spring-boot-services\app\src\main\java\com\aayam\app\assignment\dto\EvaluationResponse.java
+D:\majorprojectaugust\backend\spring-boot-services\app\src\main\java\com\aayam\app\assignment\dto\LeaderboardItemResponse.java
+D:\majorprojectaugust\backend\spring-boot-services\app\src\main\java\com\aayam\app\assignment\dto\SubmissionDetailResponse.java
+D:\majorprojectaugust\backend\spring-boot-services\app\src\main\java\com\aayam\app\assignment\dto\SubmissionUploadResponse.java
+D:\majorprojectaugust\backend\spring-boot-services\app\src\main\java\com\aayam\app\assignment\entity\Assignment.java
+D:\majorprojectaugust\backend\spring-boot-services\app\src\main\java\com\aayam\app\assignment\entity\AssignmentEvaluation.java
+D:\majorprojectaugust\backend\spring-boot-services\app\src\main\java\com\aayam\app\assignment\entity\AssignmentNotification.java
+D:\majorprojectaugust\backend\spring-boot-services\app\src\main\java\com\aayam\app\assignment\entity\AssignmentSubmission.java
+D:\majorprojectaugust\backend\spring-boot-services\app\src\main\java\com\aayam\app\assignment\repository\AssignmentEvaluationRepository.java
+D:\majorprojectaugust\backend\spring-boot-services\app\src\main\java\com\aayam\app\assignment\repository\AssignmentNotificationRepository.java
+D:\majorprojectaugust\backend\spring-boot-services\app\src\main\java\com\aayam\app\assignment\repository\AssignmentRepository.java
+D:\majorprojectaugust\backend\spring-boot-services\app\src\main\java\com\aayam\app\assignment\repository\AssignmentSubmissionRepository.java
+D:\majorprojectaugust\backend\spring-boot-services\app\src\main\java\com\aayam\app\assignment\service\AssignmentAiEvaluationService.java
+D:\majorprojectaugust\backend\spring-boot-services\app\src\main\java\com\aayam\app\assignment\service\AssignmentEvaluationService.java
+D:\majorprojectaugust\backend\spring-boot-services\app\src\main\java\com\aayam\app\assignment\service\AssignmentLeaderboardService.java
+D:\majorprojectaugust\backend\spring-boot-services\app\src\main\java\com\aayam\app\assignment\service\AssignmentNotificationService.java
+D:\majorprojectaugust\backend\spring-boot-services\app\src\main\java\com\aayam\app\assignment\service\AssignmentReportService.java
+D:\majorprojectaugust\backend\spring-boot-services\app\src\main\java\com\aayam\app\assignment\service\AssignmentService.java
+D:\majorprojectaugust\backend\spring-boot-services\app\src\main\java\com\aayam\app\assignment\service\AssignmentSubmissionService.java
+D:\majorprojectaugust\backend\spring-boot-services\app\src\main\java\com\aayam\app\coding\controller\CodingContestController.java
+D:\majorprojectaugust\backend\spring-boot-services\app\src\main\java\com\aayam\app\coding\dto\CodingContestDto.java
+D:\majorprojectaugust\backend\spring-boot-services\app\src\main\java\com\aayam\app\coding\dto\CodingEvaluationResultDto.java
+D:\majorprojectaugust\backend\spring-boot-services\app\src\main\java\com\aayam\app\coding\dto\CodingQuestionDto.java
+D:\majorprojectaugust\backend\spring-boot-services\app\src\main\java\com\aayam\app\coding\dto\CodingQuestionEvaluationDto.java
+D:\majorprojectaugust\backend\spring-boot-services\app\src\main\java\com\aayam\app\coding\dto\CodingQuestionSubmissionDto.java
+D:\majorprojectaugust\backend\spring-boot-services\app\src\main\java\com\aayam\app\coding\dto\CodingSubmissionDto.java
+D:\majorprojectaugust\backend\spring-boot-services\app\src\main\java\com\aayam\app\coding\entity\CodingContest.java
+D:\majorprojectaugust\backend\spring-boot-services\app\src\main\java\com\aayam\app\coding\entity\CodingQuestion.java
+D:\majorprojectaugust\backend\spring-boot-services\app\src\main\java\com\aayam\app\coding\entity\CodingQuizResponse.java
+D:\majorprojectaugust\backend\spring-boot-services\app\src\main\java\com\aayam\app\coding\repository\CodingContestRepository.java
+D:\majorprojectaugust\backend\spring-boot-services\app\src\main\java\com\aayam\app\coding\repository\CodingQuestionRepository.java
+D:\majorprojectaugust\backend\spring-boot-services\app\src\main\java\com\aayam\app\coding\repository\CodingQuizResponseRepository.java
+D:\majorprojectaugust\backend\spring-boot-services\app\src\main\java\com\aayam\app\coding\service\CodingContestService.java
+D:\majorprojectaugust\backend\spring-boot-services\app\src\main\java\com\aayam\app\common\ai\GeminiClient.java
+D:\majorprojectaugust\backend\spring-boot-services\app\src\main\java\com\aayam\app\common\config\OpenApiConfig.java
+D:\majorprojectaugust\backend\spring-boot-services\app\src\main\java\com\aayam\app\common\config\SecurityConfig.java
+D:\majorprojectaugust\backend\spring-boot-services\app\src\main\java\com\aayam\app\common\exception\BadRequestException.java
+D:\majorprojectaugust\backend\spring-boot-services\app\src\main\java\com\aayam\app\common\exception\GlobalExceptionHandler.java
+D:\majorprojectaugust\backend\spring-boot-services\app\src\main\java\com\aayam\app\common\exception\NotFoundException.java
+D:\majorprojectaugust\backend\spring-boot-services\app\src\main\java\com\aayam\app\common\identity\AppUser.java
+D:\majorprojectaugust\backend\spring-boot-services\app\src\main\java\com\aayam\app\common\identity\AppUserRepository.java
+D:\majorprojectaugust\backend\spring-boot-services\app\src\main\java\com\aayam\app\common\identity\UserRoleLookupRepository.java
+D:\majorprojectaugust\backend\spring-boot-services\app\src\main\java\com\aayam\app\common\security\JwtAuthenticationFilter.java
+D:\majorprojectaugust\backend\spring-boot-services\app\src\main\java\com\aayam\app\common\security\RestAuthEntryPoints.java
+D:\majorprojectaugust\backend\spring-boot-services\app\src\main\java\com\aayam\app\common\util\JwtUtil.java
+D:\majorprojectaugust\backend\spring-boot-services\app\src\main\java\com\aayam\app\quiz\controller\AptitudeQuestionController.java
+D:\majorprojectaugust\backend\spring-boot-services\app\src\main\java\com\aayam\app\quiz\controller\AptitudeQuizController.java
+D:\majorprojectaugust\backend\spring-boot-services\app\src\main\java\com\aayam\app\quiz\controller\TechnicalQuestionController.java
+D:\majorprojectaugust\backend\spring-boot-services\app\src\main\java\com\aayam\app\quiz\controller\TechnicalQuizController.java
+D:\majorprojectaugust\backend\spring-boot-services\app\src\main\java\com\aayam\app\quiz\dao\AptitudeQuizDao.java
+D:\majorprojectaugust\backend\spring-boot-services\app\src\main\java\com\aayam\app\quiz\dao\AptitudeQuizDaoImpl.java
+D:\majorprojectaugust\backend\spring-boot-services\app\src\main\java\com\aayam\app\quiz\dao\TechnicalQuizDao.java
+D:\majorprojectaugust\backend\spring-boot-services\app\src\main\java\com\aayam\app\quiz\dao\TechnicalQuizDaoImpl.java
+D:\majorprojectaugust\backend\spring-boot-services\app\src\main\java\com\aayam\app\quiz\dto\AnswerEvaluationDto.java
+D:\majorprojectaugust\backend\spring-boot-services\app\src\main\java\com\aayam\app\quiz\dto\AptitudeQuestionDto.java
+D:\majorprojectaugust\backend\spring-boot-services\app\src\main\java\com\aayam\app\quiz\dto\AptitudeQuestionResponseDto.java
+D:\majorprojectaugust\backend\spring-boot-services\app\src\main\java\com\aayam\app\quiz\dto\GlobalUserActivityDto.java
+D:\majorprojectaugust\backend\spring-boot-services\app\src\main\java\com\aayam\app\quiz\dto\QuizAdminDto.java
+D:\majorprojectaugust\backend\spring-boot-services\app\src\main\java\com\aayam\app\quiz\dto\QuizEvaluationResultDto.java
+D:\majorprojectaugust\backend\spring-boot-services\app\src\main\java\com\aayam\app\quiz\dto\QuizHistoryItemDto.java
+D:\majorprojectaugust\backend\spring-boot-services\app\src\main\java\com\aayam\app\quiz\dto\QuizLeaderboardEntryDto.java
+D:\majorprojectaugust\backend\spring-boot-services\app\src\main\java\com\aayam\app\quiz\dto\QuizResponseDto.java
+D:\majorprojectaugust\backend\spring-boot-services\app\src\main\java\com\aayam\app\quiz\dto\QuizSessionDto.java
+D:\majorprojectaugust\backend\spring-boot-services\app\src\main\java\com\aayam\app\quiz\dto\QuizSubmissionDto.java
+D:\majorprojectaugust\backend\spring-boot-services\app\src\main\java\com\aayam\app\quiz\dto\StartSessionResponseDto.java
+D:\majorprojectaugust\backend\spring-boot-services\app\src\main\java\com\aayam\app\quiz\dto\TechnicalQuestionDto.java
+D:\majorprojectaugust\backend\spring-boot-services\app\src\main\java\com\aayam\app\quiz\dto\TechnicalQuestionResponseDto.java
+D:\majorprojectaugust\backend\spring-boot-services\app\src\main\java\com\aayam\app\quiz\entity\AptitudeQuestion.java
+D:\majorprojectaugust\backend\spring-boot-services\app\src\main\java\com\aayam\app\quiz\entity\AptitudeQuiz.java
+D:\majorprojectaugust\backend\spring-boot-services\app\src\main\java\com\aayam\app\quiz\entity\AptitudeQuizResponse.java
+D:\majorprojectaugust\backend\spring-boot-services\app\src\main\java\com\aayam\app\quiz\entity\TechnicalQuestion.java
+D:\majorprojectaugust\backend\spring-boot-services\app\src\main\java\com\aayam\app\quiz\entity\TechnicalQuiz.java
+D:\majorprojectaugust\backend\spring-boot-services\app\src\main\java\com\aayam\app\quiz\entity\TechnicalQuizResponse.java
+D:\majorprojectaugust\backend\spring-boot-services\app\src\main\java\com\aayam\app\quiz\repository\AptitudeQuestionRepository.java
+D:\majorprojectaugust\backend\spring-boot-services\app\src\main\java\com\aayam\app\quiz\repository\AptitudeQuizRepository.java
+D:\majorprojectaugust\backend\spring-boot-services\app\src\main\java\com\aayam\app\quiz\repository\AptitudeQuizResponseRepository.java
+D:\majorprojectaugust\backend\spring-boot-services\app\src\main\java\com\aayam\app\quiz\repository\TechnicalQuestionRepository.java
+D:\majorprojectaugust\backend\spring-boot-services\app\src\main\java\com\aayam\app\quiz\repository\TechnicalQuizRepository.java
+D:\majorprojectaugust\backend\spring-boot-services\app\src\main\java\com\aayam\app\quiz\repository\TechnicalQuizResponseRepository.java
+D:\majorprojectaugust\backend\spring-boot-services\app\src\main\java\com\aayam\app\quiz\service\AptitudeQuestionService.java
+D:\majorprojectaugust\backend\spring-boot-services\app\src\main\java\com\aayam\app\quiz\service\AptitudeQuizService.java
+D:\majorprojectaugust\backend\spring-boot-services\app\src\main\java\com\aayam\app\quiz\service\TechnicalQuestionService.java
+D:\majorprojectaugust\backend\spring-boot-services\app\src\main\java\com\aayam\app\quiz\service\TechnicalQuizService.java
+D:\majorprojectaugust\backend\spring-boot-services\app\src\main\java\com\aayam\app\resume\controller\ResumeAnalysisController.java
+D:\majorprojectaugust\backend\spring-boot-services\app\src\main\java\com\aayam\app\resume\dto\ResumeAnalysisResponseDto.java
+D:\majorprojectaugust\backend\spring-boot-services\app\src\main\java\com\aayam\app\resume\service\DocxTextExtractorService.java
+D:\majorprojectaugust\backend\spring-boot-services\app\src\main\java\com\aayam\app\resume\service\PdfTextExtractorService.java
+D:\majorprojectaugust\backend\spring-boot-services\app\src\main\java\com\aayam\app\resume\service\ResumeAnalysisService.java

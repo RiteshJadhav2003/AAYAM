@@ -1,8 +1,4 @@
-<<<<<<< HEAD
 using AayamApi.Data;
-=======
-﻿using AayamApi.Data;
->>>>>>> master
 using AayamApi.Models;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;

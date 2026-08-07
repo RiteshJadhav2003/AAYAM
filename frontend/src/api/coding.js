@@ -55,5 +55,8 @@ export const codingApi = {
         axios.get("/admin/coding-quizzes/global-users"),
 
     getGlobalHistory: () =>
-        axios.get("/admin/coding-quizzes/global-history")
+        axios.get("/admin/coding-quizzes/global-history"),
+
+    getLeaderboard: (contestId) =>
+        axios.get(contestId ? `/quizzes/coding/${contestId}/leaderboard` : "/quizzes/coding/leaderboard")
 };

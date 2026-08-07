@@ -27,12 +27,6 @@ import AptitudeUserTracker from "./pages/admin/AptitudeUserTracker";
 import AptitudeUserHistoryPortal from "./pages/admin/AptitudeUserHistoryPortal";
 import TechnicalUserTracker from "./pages/admin/TechnicalUserTracker";
 import TechnicalUserHistoryPortal from "./pages/admin/TechnicalUserHistoryPortal";
-<<<<<<< HEAD
-
-// User Views (Check if your folder is named 'User' or 'user' in VS Code)
-import TechnicalAptitude from "./pages/User/TechnicalAptitude";
-import TechnicalAptitudeHub from "./pages/User/TechnicalAptitudeHub";
-=======
 import CodingQuizGrid from "./pages/admin/CodingQuizGrid";
 import CodingQuestionManager from "./pages/admin/CodingQuestionManager";
 import CodingUserTracker from "./pages/admin/CodingUserTracker";
@@ -40,7 +34,7 @@ import CodingUserHistoryPortal from "./pages/admin/CodingUserHistoryPortal";
 
 // User Views (Check if your folder is named 'User' or 'user' in VS Code)
 import TechnicalAptitude from "./pages/User/TechnicalAptitude";
->>>>>>> master
+import TechnicalAptitudeHub from "./pages/User/TechnicalAptitudeHub";
 import TechnicalQuizTake from "./pages/User/TechnicalQuizTake";
 import TechnicalStudentHub from "./pages/User/TechnicalStudentHub";
 import TechnicalReportView from "./pages/User/TechnicalReportView";
@@ -52,7 +46,6 @@ import BehavioralQuizList from "./pages/User/BehavioralQuizList";
 import BehavioralStudentHub from "./pages/User/BehavioralStudentHub";
 import QuizTake from "./pages/User/QuizTake";
 import BehavioralReportView from "./pages/User/BehavioralReportView";
-<<<<<<< HEAD
 import ResumeAnalysis from "./pages/User/ResumeAnalysis";
 
 // Assignment Module Pages
@@ -65,12 +58,10 @@ import AssignmentLeaderboardPage from "./pages/admin/AssignmentLeaderboardPage";
 import StudentAssignmentList from "./pages/User/StudentAssignmentList";
 import StudentAssignmentTake from "./pages/User/StudentAssignmentTake";
 import StudentAssignmentHistory from "./pages/User/StudentAssignmentHistory";
-=======
 import CodingQuizList from "./pages/User/CodingQuizList";
 import CodingQuizTake from "./pages/User/CodingQuizTake";
 import CodingStudentHub from "./pages/User/CodingStudentHub";
 import CodingReportView from "./pages/User/CodingReportView";
->>>>>>> master
 
 import { Loader2 } from "lucide-react";
 
@@ -142,7 +133,6 @@ export default function App() {
                             </ProtectedRoute>
                         }
                     />
-<<<<<<< HEAD
                     <Route
                         path="/resume-analysis"
                         element={
@@ -151,8 +141,6 @@ export default function App() {
                             </ProtectedRoute>
                         }
                     />
-=======
->>>>>>> master
 
                     {/* Behavioral Module (User) */}
                     <Route
@@ -222,7 +210,6 @@ export default function App() {
                         }
                     />
 
-<<<<<<< HEAD
                     {/* Technical + Aptitude Hub (User) - the dashboard's "Technical Aptitude" card lands here first */}
                     <Route
                         path="/technical-aptitude-hub"
@@ -232,9 +219,6 @@ export default function App() {
                             </ProtectedRoute>
                         }
                     />
-
-=======
->>>>>>> master
                     {/* Technical Module (User) */}
                     <Route
                         path="/technical-aptitude"
@@ -269,8 +253,6 @@ export default function App() {
                         }
                     />
 
-<<<<<<< HEAD
-=======
                     {/* Coding Module (User) */}
                     <Route
                         path="/coding/quizzes"
@@ -304,8 +286,6 @@ export default function App() {
                             </ProtectedRoute>
                         }
                     />
-
->>>>>>> master
                     {/* Admin Routes */}
                     <Route
                         path="/admin/roles"
@@ -410,8 +390,6 @@ export default function App() {
                         }
                     />
 
-<<<<<<< HEAD
-=======
                     {/* Admin Coding Routes */}
                     <Route
                         path="/admin/coding-quizzes"
@@ -445,8 +423,6 @@ export default function App() {
                             </AdminRoute>
                         }
                     />
-
->>>>>>> master
                     {/* Admin Tracking & Analytics */}
                     <Route
                         path="/admin/behavioral/tracking"
@@ -465,7 +441,6 @@ export default function App() {
                         }
                     />
 
-<<<<<<< HEAD
                     {/* Assignment Module (User & Admin) */}
                     <Route
                         path="/student/assignments"
@@ -532,9 +507,22 @@ export default function App() {
                             </ProtectedRoute>
                         }
                     />
-
-=======
->>>>>>> master
+                    <Route
+                        path="/leaderboard"
+                        element={
+                            <ProtectedRoute>
+                                <AssignmentLeaderboardPage />
+                            </ProtectedRoute>
+                        }
+                    />
+                    <Route
+                        path="/leaderboard/:category"
+                        element={
+                            <ProtectedRoute>
+                                <AssignmentLeaderboardPage />
+                            </ProtectedRoute>
+                        }
+                    />
                     {/* Global Wildcard Fallback */}
                     <Route path="*" element={<Navigate to="/login" replace />} />
                 </Routes>

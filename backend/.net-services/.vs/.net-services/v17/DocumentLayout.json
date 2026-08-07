@@ -3,6 +3,10 @@
   "WorkspaceRootPath": "D:\\majorprojectaugust\\backend\\.net-services\\",
   "Documents": [
     {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\majorprojectaugust\\backend\\.net-services\\Controllers\\AdminBehavioralQuizController.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:Controllers\\AdminBehavioralQuizController.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
       "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\majorprojectaugust\\backend\\.net-services\\Program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:Program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
@@ -35,19 +39,31 @@
             {
               "$type": "Document",
               "DocumentIndex": 0,
-              "Title": "Program.cs",
-              "DocumentMoniker": "D:\\majorprojectaugust\\backend\\.net-services\\Program.cs",
-              "RelativeDocumentMoniker": "Program.cs",
-              "ToolTip": "D:\\majorprojectaugust\\backend\\.net-services\\Program.cs",
-              "RelativeToolTip": "Program.cs",
-              "ViewState": "AgIAAFcAAAAAAAAAAAAYwHgAAAADAAAAAAAAAA==",
+              "Title": "AdminBehavioralQuizController.cs",
+              "DocumentMoniker": "D:\\majorprojectaugust\\backend\\.net-services\\Controllers\\AdminBehavioralQuizController.cs",
+              "RelativeDocumentMoniker": "Controllers\\AdminBehavioralQuizController.cs",
+              "ToolTip": "D:\\majorprojectaugust\\backend\\.net-services\\Controllers\\AdminBehavioralQuizController.cs",
+              "RelativeToolTip": "Controllers\\AdminBehavioralQuizController.cs",
+              "ViewState": "AgIAAOoAAAAAAAAAAAAswPIAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-08-06T16:53:05.649Z",
+              "WhenOpened": "2026-08-07T12:36:34.748Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
               "DocumentIndex": 1,
+              "Title": "Program.cs",
+              "DocumentMoniker": "D:\\majorprojectaugust\\backend\\.net-services\\Program.cs",
+              "RelativeDocumentMoniker": "Program.cs",
+              "ToolTip": "D:\\majorprojectaugust\\backend\\.net-services\\Program.cs",
+              "RelativeToolTip": "Program.cs",
+              "ViewState": "AgIAAMMAAAAAAAAAAAAwwNgAAABIAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-08-06T16:53:05.649Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
               "Title": "OtpService.cs",
               "DocumentMoniker": "D:\\majorprojectaugust\\backend\\.net-services\\Services\\OtpService.cs",
               "RelativeDocumentMoniker": "Services\\OtpService.cs",
@@ -59,7 +75,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 2,
+              "DocumentIndex": 3,
               "Title": "EmailVerificationService.cs",
               "DocumentMoniker": "D:\\majorprojectaugust\\backend\\.net-services\\Services\\EmailVerificationService.cs",
               "RelativeDocumentMoniker": "Services\\EmailVerificationService.cs",
@@ -71,7 +87,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 3,
+              "DocumentIndex": 4,
               "Title": "CaptchaService.cs",
               "DocumentMoniker": "D:\\majorprojectaugust\\backend\\.net-services\\Services\\CaptchaService.cs",
               "RelativeDocumentMoniker": "Services\\CaptchaService.cs",
@@ -83,7 +99,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 4,
+              "DocumentIndex": 5,
               "Title": "AuthService.cs",
               "DocumentMoniker": "D:\\majorprojectaugust\\backend\\.net-services\\Services\\AuthService.cs",
               "RelativeDocumentMoniker": "Services\\AuthService.cs",

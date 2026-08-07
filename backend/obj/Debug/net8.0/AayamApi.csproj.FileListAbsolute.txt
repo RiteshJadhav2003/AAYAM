@@ -118,3 +118,4 @@ D:\majorprojectaugust\backend\obj\Debug\net8.0\refint\AayamApi.dll
 D:\majorprojectaugust\backend\obj\Debug\net8.0\AayamApi.pdb
 D:\majorprojectaugust\backend\obj\Debug\net8.0\AayamApi.genruntimeconfig.cache
 D:\majorprojectaugust\backend\obj\Debug\net8.0\ref\AayamApi.dll
+D:\majorprojectaugust\backend\obj\Debug\net8.0\AayamApi.sourcelink.json

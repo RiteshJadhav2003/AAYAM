@@ -1,8 +1,4 @@
-<<<<<<< HEAD
 using AayamApi.Data;
-=======
-﻿using AayamApi.Data;
->>>>>>> master
 using AayamApi.Models;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
@@ -35,35 +31,45 @@ namespace AayamApi.Controllers
             if (quiz == null || !quiz.IsActive)
                 return NotFound(new { message = "Quiz configuration not found or inactive." });
 
-            // 1️⃣ First, check if there is an active session currently "InProgress"
-            var existingSession = await _context.BehavioralQuizResponses
-                .FirstOrDefaultAsync(r => r.BehavioralQuizId == quizId && r.UserId == userId && r.Status == "InProgress");
+            // 1️⃣ Fetch ALL active sessions currently "InProgress" for this user & quiz
+            var inProgressSessions = await _context.BehavioralQuizResponses
+                .Where(r => r.BehavioralQuizId == quizId && r.UserId == userId && r.Status == "InProgress")
+                .OrderByDescending(r => r.StartedAt)
+                .ToListAsync();
 
-            if (existingSession != null)
+            if (inProgressSessions.Any())
             {
+                var primarySession = inProgressSessions[0];
+
+                // Expire any secondary/duplicate InProgress sessions
+                for (int i = 1; i < inProgressSessions.Count; i++)
+                {
+                    inProgressSessions[i].Status = "Expired";
+                }
+
                 // Calculate if time is completely exhausted
-                var elapsedMinutes = (DateTime.UtcNow - existingSession.StartedAt).TotalMinutes;
+                var elapsedMinutes = (DateTime.UtcNow - primarySession.StartedAt).TotalMinutes;
                 if (elapsedMinutes >= quiz.DurationInMinutes)
                 {
-                    existingSession.Status = "Expired";
+                    primarySession.Status = "Expired";
                     await _context.SaveChangesAsync();
 
-                    // Instead of blocking them forever on an expiry, we flag it so they can choose to start a new one if they click again
                     return BadRequest(new { message = "Your previous attempt expired. Please restart the quiz from the hub.", status = "Expired" });
                 }
 
-                // Return existing session back to React to resume timer flawlessly
-                return Ok(new { session = existingSession, remainingSeconds = (quiz.DurationInMinutes * 60) - (int)(elapsedMinutes * 60) });
+                await _context.SaveChangesAsync();
+
+                // Return existing session back to React to resume timer
+                return Ok(new { session = primarySession, remainingSeconds = (quiz.DurationInMinutes * 60) - (int)(elapsedMinutes * 60) });
             }
 
             // 2️⃣ ANTI-LOOP GUARD RAIL: Check if they literally JUST submitted a test within the last 15 seconds
-            // This stops the back-button or page refresh from auto-starting a clean retake instantly.
             var justSubmitted = await _context.BehavioralQuizResponses
                 .Where(r => r.BehavioralQuizId == quizId && r.UserId == userId && r.Status == "Submitted")
                 .OrderByDescending(r => r.SubmittedAt)
                 .FirstOrDefaultAsync();
 
-            if (justSubmitted != null && (DateTime.UtcNow - justSubmitted.SubmittedAt.Value).TotalSeconds < 15)
+            if (justSubmitted != null && justSubmitted.SubmittedAt.HasValue && (DateTime.UtcNow - justSubmitted.SubmittedAt.Value).TotalSeconds < 15)
             {
                 return BadRequest(new
                 {
@@ -72,7 +78,7 @@ namespace AayamApi.Controllers
                 });
             }
 
-            // 3️⃣ If no session is "InProgress" and they aren't stuck in a back-button loop, spin up a NEW retake attempt row!
+            // 3️⃣ Spin up a NEW retake attempt row!
             var newSession = new BehavioralQuizResponse
             {
                 BehavioralQuizId = quizId,
@@ -136,6 +142,16 @@ namespace AayamApi.Controllers
                 quizResponse.SubmittedAt = DateTime.UtcNow;
                 quizResponse.Status = "Submitted";
 
+                // Expire any orphaned InProgress sessions for this quiz & user
+                var orphanedSessions = await _context.BehavioralQuizResponses
+                    .Where(r => r.BehavioralQuizId == quizResponse.BehavioralQuizId && r.UserId == quizResponse.UserId && r.Id != quizResponse.Id && r.Status == "InProgress")
+                    .ToListAsync();
+
+                foreach (var s in orphanedSessions)
+                {
+                    s.Status = "Expired";
+                }
+
                 await _context.SaveChangesAsync();
 
                 return Ok(new { message = "Assessment submitted and analyzed successfully.", responseId = quizResponse.Id });
@@ -150,7 +166,6 @@ namespace AayamApi.Controllers
         [HttpGet("history")]
         public async Task<IActionResult> GetStudentHistory([FromQuery] int userId)
         {
-<<<<<<< HEAD
             var inProgressSessions = await _context.BehavioralQuizResponses
                 .Include(r => r.BehavioralQuiz)
                 .Where(r => r.UserId == userId && r.Status == "InProgress")
@@ -169,9 +184,6 @@ namespace AayamApi.Controllers
             {
                 await _context.SaveChangesAsync();
             }
-
-=======
->>>>>>> master
             var history = await _context.BehavioralQuizResponses
                 .Where(r => r.UserId == userId)
                 .Include(r => r.BehavioralQuiz)

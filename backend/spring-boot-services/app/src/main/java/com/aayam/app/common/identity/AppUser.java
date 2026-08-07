@@ -1,8 +1,7 @@
 package com.aayam.app.common.identity;
 
 import jakarta.persistence.*;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
+import lombok.*;
 
 /**
  * READ-ONLY mapping onto the .NET side's `AspNetUsers` table (ASP.NET Core
@@ -17,7 +16,10 @@ import lombok.NoArgsConstructor;
 @Entity
 @Table(name = "AspNetUsers")
 @Getter
+@Setter
 @NoArgsConstructor
+@AllArgsConstructor
+@Builder
 public class AppUser {
 
     @Id

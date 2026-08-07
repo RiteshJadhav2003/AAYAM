@@ -56,5 +56,8 @@ export const technicalApi = {
         axios.get("/admin/technical-quizzes/global-users"),
 
     getGlobalHistory: () =>
-        axios.get("/admin/technical-quizzes/global-history")
+        axios.get("/admin/technical-quizzes/global-history"),
+
+    getLeaderboard: (quizId) =>
+        axios.get(quizId ? `/quizzes/technical/${quizId}/leaderboard` : "/quizzes/technical/leaderboard")
 };

@@ -1,8 +1,4 @@
-<<<<<<< HEAD
 import { useEffect, useState } from "react";
-=======
-﻿import { useEffect, useState } from "react";
->>>>>>> master
 import { behavioralApi } from "../../api/behavioral";
 import { useAuth } from "../../context/AuthContext";
 import { Link } from "react-router-dom";

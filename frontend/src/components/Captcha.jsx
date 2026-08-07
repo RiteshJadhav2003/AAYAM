@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, forwardRef, useImperativeHandle } from "react";
 
 const SITE_KEY = import.meta.env.VITE_RECAPTCHA_SITE_KEY || "";
 
@@ -9,14 +9,26 @@ const SITE_KEY = import.meta.env.VITE_RECAPTCHA_SITE_KEY || "";
  * tag in index.html, which exposes `window.grecaptcha`. This component
  * waits for that script to be ready, then renders the widget into a div
  * and reports the verified token (or null, on expiry/reset) up to the
- * parent form via onChange.
- *
- * If VITE_RECAPTCHA_SITE_KEY isn't set yet, it shows a friendly setup
- * hint instead of a broken widget - see .env.example.
+ * parent form via onChange. Exposes a `reset()` method via ref.
  */
-export default function Captcha({ onChange }) {
+const Captcha = forwardRef(function Captcha({ onChange }, ref) {
   const containerRef = useRef(null);
   const widgetIdRef = useRef(null);
+
+  const reset = () => {
+    if (widgetIdRef.current !== null && window.grecaptcha?.reset) {
+      try {
+        window.grecaptcha.reset(widgetIdRef.current);
+      } catch {
+        // ignore reset errors
+      }
+    }
+    onChange?.(null);
+  };
+
+  useImperativeHandle(ref, () => ({
+    reset,
+  }));
 
   useEffect(() => {
     if (!SITE_KEY) return;
@@ -32,12 +44,16 @@ export default function Captcha({ onChange }) {
       }
       if (widgetIdRef.current !== null) return; // already rendered
 
-      widgetIdRef.current = window.grecaptcha.render(containerRef.current, {
-        sitekey: SITE_KEY,
-        callback: (token) => onChange?.(token),
-        "expired-callback": () => onChange?.(null),
-        "error-callback": () => onChange?.(null),
-      });
+      try {
+        widgetIdRef.current = window.grecaptcha.render(containerRef.current, {
+          sitekey: SITE_KEY,
+          callback: (token) => onChange?.(token),
+          "expired-callback": () => onChange?.(null),
+          "error-callback": () => onChange?.(null),
+        });
+      } catch {
+        // ignore if already rendered
+      }
     };
 
     renderWidget();
@@ -57,4 +73,6 @@ export default function Captcha({ onChange }) {
   }
 
   return <div ref={containerRef} className="g-recaptcha" />;
-}
+});
+
+export default Captcha;

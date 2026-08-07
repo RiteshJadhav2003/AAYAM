@@ -12,35 +12,21 @@ namespace AayamApi.Migrations
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
         {
-            migrationBuilder.CreateTable(
-                name: "OtpVerifications",
-                columns: table => new
-                {
-                    Id = table.Column<int>(type: "int", nullable: false)
-                        .Annotation("MySql:ValueGenerationStrategy", MySqlValueGenerationStrategy.IdentityColumn),
-                    Email = table.Column<string>(type: "varchar(256)", maxLength: 256, nullable: false)
-                        .Annotation("MySql:CharSet", "utf8mb4"),
-                    Purpose = table.Column<string>(type: "varchar(20)", maxLength: 20, nullable: false)
-                        .Annotation("MySql:CharSet", "utf8mb4"),
-                    OtpHash = table.Column<string>(type: "varchar(128)", maxLength: 128, nullable: false)
-                        .Annotation("MySql:CharSet", "utf8mb4"),
-                    CreatedAt = table.Column<DateTime>(type: "datetime(6)", nullable: false),
-                    ExpiresAt = table.Column<DateTime>(type: "datetime(6)", nullable: false),
-                    IsUsed = table.Column<bool>(type: "tinyint(1)", nullable: false),
-                    IsVerified = table.Column<bool>(type: "tinyint(1)", nullable: false),
-                    VerifiedAt = table.Column<DateTime>(type: "datetime(6)", nullable: true),
-                    AttemptCount = table.Column<int>(type: "int", nullable: false)
-                },
-                constraints: table =>
-                {
-                    table.PrimaryKey("PK_OtpVerifications", x => x.Id);
-                })
-                .Annotation("MySql:CharSet", "utf8mb4");
-
-            migrationBuilder.CreateIndex(
-                name: "IX_OtpVerifications_Email_Purpose",
-                table: "OtpVerifications",
-                columns: new[] { "Email", "Purpose" });
+            migrationBuilder.Sql(@"
+                CREATE TABLE IF NOT EXISTS `OtpVerifications` (
+                    `Id` int NOT NULL AUTO_INCREMENT,
+                    `Email` varchar(256) CHARACTER SET utf8mb4 NOT NULL,
+                    `Purpose` varchar(20) CHARACTER SET utf8mb4 NOT NULL,
+                    `OtpHash` varchar(128) CHARACTER SET utf8mb4 NOT NULL,
+                    `CreatedAt` datetime(6) NOT NULL,
+                    `ExpiresAt` datetime(6) NOT NULL,
+                    `IsUsed` tinyint(1) NOT NULL,
+                    `IsVerified` tinyint(1) NOT NULL,
+                    `VerifiedAt` datetime(6) NULL,
+                    `AttemptCount` int NOT NULL,
+                    CONSTRAINT `PK_OtpVerifications` PRIMARY KEY (`Id`)
+                ) CHARACTER SET=utf8mb4;
+            ");
         }
 
         /// <inheritdoc />

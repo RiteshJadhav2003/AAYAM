@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("AayamApi")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+eca8b434c33200bc804e30c8dab9ad9fde686a6c")]
 [assembly: System.Reflection.AssemblyProductAttribute("AayamApi")]
 [assembly: System.Reflection.AssemblyTitleAttribute("AayamApi")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

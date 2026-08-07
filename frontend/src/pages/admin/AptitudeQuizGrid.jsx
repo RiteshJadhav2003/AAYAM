@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { aptitudeApi } from "../../api/aptitude";
-import { Plus, Trash2, Edit3, HelpCircle, AlertCircle, Loader2, ImageIcon, Users, Brain } from "lucide-react";
+import { Plus, Trash2, Edit3, HelpCircle, AlertCircle, Loader2, ImageIcon, Users, Brain, Trophy } from "lucide-react";
 
 export default function AptitudeQuizGrid() {
     const [quizzes, setQuizzes] = useState([]);
@@ -131,6 +131,13 @@ export default function AptitudeQuizGrid() {
                 {/* Updated Action Area with Link routing directly to Candidate Performance Profiles */}
                 <div className="flex items-center gap-3">
                     <Link
+                        to="/admin/assignments/leaderboard?category=aptitude"
+                        className="flex items-center gap-2 text-xs font-semibold bg-amber-500/10 hover:bg-amber-500/20 text-amber-300 border border-amber-500/30 px-4 py-2.5 rounded-xl transition-all"
+                    >
+                        <Trophy size={14} className="text-amber-400" /> Leaderboard
+                    </Link>
+
+                    <Link
                         to="/admin/aptitude/tracking"
                         className="flex items-center gap-2 text-xs font-semibold bg-white/5 hover:bg-white/10 text-white border border-white/10 px-4 py-2.5 rounded-xl transition-all"
                     >
@@ -193,6 +200,13 @@ export default function AptitudeQuizGrid() {
                                         </span>
                                     </td>
                                     <td className="p-4 text-right flex items-center justify-end gap-2 mt-1.5">
+                                        <Link
+                                            to={`/admin/assignments/leaderboard?category=aptitude&quizId=${q.id}`}
+                                            className="p-2 text-white/50 hover:text-amber-400 border border-white/5 hover:border-white/10 rounded-lg bg-white/[0.02] transition-colors"
+                                            title="View Quiz Leaderboard"
+                                        >
+                                            <Trophy size={14} />
+                                        </Link>
                                         <button
                                             onClick={() => handleOpenEdit(q)}
                                             className="p-2 text-white/50 hover:text-amber-400 border border-white/5 hover:border-white/10 rounded-lg bg-white/[0.02] transition-colors"

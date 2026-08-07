@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { aptitudeApi } from "../../api/aptitude";
-import { Calculator, ArrowLeft, Loader2, ArrowRight, PlayCircle, FileText } from "lucide-react";
+import { Calculator, ArrowLeft, Loader2, ArrowRight, PlayCircle, FileText, Trophy } from "lucide-react";
 
 export default function AptitudeQuizList() {
     const [quizzes, setQuizzes] = useState([]);
@@ -48,14 +48,22 @@ export default function AptitudeQuizList() {
                     </p>
                 </div>
 
-                {/* 🔗 ADDED: Quick gateway link to view past evaluations & intelligence reports */}
-                <Link
-                    to="/aptitude/history"
-                    className="flex items-center gap-2 text-xs font-medium bg-white/[0.02] hover:bg-white/[0.05] border border-white/5 hover:border-white/10 px-4 py-2.5 rounded-xl transition-all text-white/80 self-start md:self-auto"
-                >
-                    <FileText size={14} className="text-indigo-400" />
-                    View Aptitude History
-                </Link>
+                <div className="flex items-center gap-3 self-start md:self-auto">
+                    <Link
+                        to="/admin/assignments/leaderboard?category=aptitude"
+                        className="flex items-center gap-2 text-xs font-semibold bg-amber-500/10 hover:bg-amber-500/20 border border-amber-500/30 px-4 py-2.5 rounded-xl transition-all text-amber-300"
+                    >
+                        <Trophy size={14} className="text-amber-400" />
+                        Leaderboard
+                    </Link>
+                    <Link
+                        to="/aptitude/history"
+                        className="flex items-center gap-2 text-xs font-medium bg-white/[0.02] hover:bg-white/[0.05] border border-white/5 hover:border-white/10 px-4 py-2.5 rounded-xl transition-all text-white/80"
+                    >
+                        <FileText size={14} className="text-indigo-400" />
+                        View History
+                    </Link>
+                </div>
             </div>
 
             {error && (
@@ -83,13 +91,19 @@ export default function AptitudeQuizList() {
                                 </div>
                             </div>
 
-                            <div className="mt-5 pt-4 border-t border-white/5 flex justify-end">
+                            <div className="mt-5 pt-4 border-t border-white/5 flex items-center justify-between gap-2">
+                                <Link
+                                    to={`/admin/assignments/leaderboard?category=aptitude&quizId=${quiz.id}`}
+                                    className="flex items-center gap-1.5 text-xs font-medium bg-white/5 hover:bg-white/10 border border-white/10 text-amber-300 hover:text-amber-200 px-3.5 py-2 rounded-xl transition-all"
+                                >
+                                    <Trophy size={13} className="text-amber-400" /> Leaderboard
+                                </Link>
                                 <Link
                                     to={`/aptitude/quizzes/${quiz.id}/take`}
                                     className="flex items-center gap-1.5 text-xs font-semibold bg-white/5 hover:bg-violet-600 border border-white/10 hover:border-violet-500 px-4 py-2 rounded-xl transition-all group"
                                 >
                                     <PlayCircle size={14} className="group-hover:text-white text-violet-400" />
-                                    Start Aptitude Quiz <ArrowRight size={12} />
+                                    Start Quiz <ArrowRight size={12} />
                                 </Link>
                             </div>
                         </div>

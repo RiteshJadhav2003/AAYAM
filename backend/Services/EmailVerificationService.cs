@@ -24,28 +24,36 @@ public class AbstractApiEmailVerificationService : IEmailVerificationService
 {
     private readonly HttpClient _http;
     private readonly IConfiguration _config;
+    private readonly IHostEnvironment _env;
     private readonly ILogger<AbstractApiEmailVerificationService> _logger;
 
     public AbstractApiEmailVerificationService(
         HttpClient http,
         IConfiguration config,
+        IHostEnvironment env,
         ILogger<AbstractApiEmailVerificationService> logger)
     {
         _http = http;
         _config = config;
+        _env = env;
         _logger = logger;
     }
 
     public async Task<EmailVerificationResult> VerifyAsync(string email, CancellationToken ct = default)
     {
         var apiKey = _config["EmailVerification:ApiKey"];
-        if (string.IsNullOrWhiteSpace(apiKey))
+        if (string.IsNullOrWhiteSpace(apiKey) || apiKey.Equals("bypass", StringComparison.OrdinalIgnoreCase))
         {
-            throw new EmailVerificationUnavailableException(
-                "Email verification is not configured. Set EmailVerification:ApiKey in appsettings.json.");
+            _logger.LogWarning("EmailVerification:ApiKey is empty or set to bypass. Falling back to basic email syntax check.");
+            var isValidFormat = System.Net.Mail.MailAddress.TryCreate(email, out _);
+            return new EmailVerificationResult
+            {
+                IsDeliverable = isValidFormat,
+                Reason = isValidFormat ? "Deliverable (syntax verified)." : "The email address is not in a valid format."
+            };
         }
 
-        var baseUrl = _config["EmailVerification:BaseUrl"] ?? "https://emailreputation.abstractapi.com/v1/";
+        var baseUrl = _config["EmailVerification:BaseUrl"] ?? "https://emailvalidation.abstractapi.com/v1/";
         var requestUrl = $"{baseUrl}?api_key={Uri.EscapeDataString(apiKey)}&email={Uri.EscapeDataString(email)}";
 
         AbstractApiResponse? payload;
@@ -57,20 +65,27 @@ public class AbstractApiEmailVerificationService : IEmailVerificationService
                 _logger.LogWarning(
                     "Email verification provider returned {StatusCode} for a verification request.",
                     response.StatusCode);
-                throw new EmailVerificationUnavailableException(
-                    $"Email verification provider returned HTTP {(int)response.StatusCode}.");
+                
+                // Fallback to basic format check on provider failure so registration flow is not blocked
+                var isValidFormat = System.Net.Mail.MailAddress.TryCreate(email, out _);
+                return new EmailVerificationResult
+                {
+                    IsDeliverable = isValidFormat,
+                    Reason = isValidFormat ? "Deliverable (fallback)." : "The email address is not in a valid format."
+                };
             }
 
             payload = await response.Content.ReadFromJsonAsync<AbstractApiResponse>(cancellationToken: ct);
         }
-        catch (EmailVerificationUnavailableException)
-        {
-            throw;
-        }
         catch (Exception ex) when (ex is HttpRequestException or TaskCanceledException or NotSupportedException)
         {
-            _logger.LogWarning(ex, "Email verification provider call failed.");
-            throw new EmailVerificationUnavailableException("Could not reach the email verification provider.", ex);
+            _logger.LogWarning(ex, "Email verification provider call failed. Falling back to basic format check.");
+            var isValidFormat = System.Net.Mail.MailAddress.TryCreate(email, out _);
+            return new EmailVerificationResult
+            {
+                IsDeliverable = isValidFormat,
+                Reason = isValidFormat ? "Deliverable (fallback)." : "The email address is not in a valid format."
+            };
         }
 
         if (payload is null)

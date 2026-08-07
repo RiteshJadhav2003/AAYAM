@@ -81,4 +81,21 @@ public class AptitudeQuizController {
     public ResponseEntity<QuizHistoryItemDto> getReportDetails(@PathVariable Integer responseId) {
         return ResponseEntity.ok(quizService.getReportDetails(responseId));
     }
+
+    // ---------- Leaderboard functionality (Accessible to both Admin & User) ----------
+
+    @GetMapping("/api/quizzes/aptitude/leaderboard")
+    public ResponseEntity<List<QuizLeaderboardEntryDto>> getLeaderboard() {
+        return ResponseEntity.ok(quizService.getLeaderboard());
+    }
+
+    @GetMapping("/api/quizzes/aptitude/{id}/leaderboard")
+    public ResponseEntity<List<QuizLeaderboardEntryDto>> getLeaderboardByQuizId(@PathVariable Integer id) {
+        return ResponseEntity.ok(quizService.getLeaderboardByQuizId(id));
+    }
+
+    @GetMapping("/api/admin/aptitude-quizzes/leaderboard")
+    public ResponseEntity<List<QuizLeaderboardEntryDto>> getAdminLeaderboard() {
+        return ResponseEntity.ok(quizService.getLeaderboard());
+    }
 }
